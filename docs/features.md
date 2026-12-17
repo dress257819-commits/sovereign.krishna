@@ -44,7 +44,7 @@ The sequence has a 12-second safety timeout and skips itself for bots or reduced
 The form posts directly to FormSubmit:
 
 ```html
-<form action="https://formsubmit.co/sovereignkrishna111@gmail.com" method="POST">
+<form action="https://formsubmit.co/kb@krishnabhattarai.com.np" method="POST">
 ```
 
 The first real submission requires email verification on the destination address. FormSubmit is a third-party service and may change its setup or availability independently of this repository.

@@ -101,7 +101,7 @@ Visit the [documentation website](docs/index.html) for:
 ## Contact
 
 - Website: https://krishnabhattarai.name.np
-- Email: sovereignkrishna111@gmail.com
+- Email: kb@krishnabhattarai.com.np
 - Location: Surunga, Jhapa, Nepal
 
 Form submissions use FormSubmit. The destination email requires first-submission verification.
