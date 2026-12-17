@@ -4,16 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f0eb">
-  <meta name="description" content="Meet Krishna Bhattarai, a developer and entrepreneur, Founder &amp; CEO of SONGOLI, building digital experiences in Nepal.">
+  <meta name="description" content="Discover the official website of Sovereign Krishna (Krishna Bhattarai), developer, designer, writer and Founder &amp; CEO of SONGOLI in Jhapa, Nepal.">
   <meta name="author" content="Krishna Bhattarai">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://www.krishnabhattarai.name.np/">
+  <link rel="canonical" href="https://krishnabhattarai.name.np/">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Sovereign Krishna — Developer &amp; Entrepreneur">
-  <meta property="og:description" content="Developer, entrepreneur, and CEO of SONGOLI from Jhapa, Nepal.">
-  <meta property="og:url" content="https://www.krishnabhattarai.name.np/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Sovereign Krishna">
+  <meta property="og:title" content="Sovereign Krishna | Krishna Bhattarai — Official Website">
+  <meta property="og:description" content="Official profile of Krishna Bhattarai, known as Sovereign Krishna: developer, designer, entrepreneur and Founder &amp; CEO of SONGOLI in Jhapa, Nepal.">
+  <meta property="og:url" content="https://krishnabhattarai.name.np/">
+  <meta property="og:image" content="https://krishnabhattarai.name.np/assets/loader_hero.png">
+  <meta property="og:image:alt" content="Portrait of Krishna Bhattarai">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@sov_krishna">
+  <meta name="twitter:title" content="Sovereign Krishna | Krishna Bhattarai — Official Website">
+  <meta name="twitter:description" content="Official profile of Krishna Bhattarai, known as Sovereign Krishna: developer, designer, entrepreneur and Founder &amp; CEO of SONGOLI in Jhapa, Nepal.">
+  <meta name="twitter:image" content="https://krishnabhattarai.name.np/assets/loader_hero.png">
   <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon-128.png">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,25 +44,65 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Krishna Bhattarai",
-    "url": "https://www.krishnabhattarai.name.np/",
-    "jobTitle": "Developer, Entrepreneur, CEO of SONGOLI",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Jhapa",
-      "addressCountry": "NP"
-    },
-    "sameAs": [
-      "https://x.com/sov_krishna",
-      "https://www.facebook.com/sovereign.krishna",
-      "https://www.instagram.com/sovereign.krishna_/",
-      "https://www.linkedin.com/in/krishna-bhattarai-663690349/",
-      "https://www.tiktok.com/@sovereign.krishna_"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://krishnabhattarai.name.np/#person",
+        "name": "Krishna Bhattarai",
+        "alternateName": ["Sovereign Krishna", "Sovereign Krishna Nepal", "Krishna Bhattarai Nepal"],
+        "url": "https://krishnabhattarai.name.np/",
+        "image": "https://krishnabhattarai.name.np/assets/loader_hero.png",
+        "description": "Krishna Bhattarai, known as Sovereign Krishna, is a self-taught web developer, designer, writer and entrepreneur from Jhapa, Nepal. He is the Founder and CEO of SONGOLI.",
+        "jobTitle": ["Web Developer", "Designer", "Writer", "Entrepreneur", "Founder and CEO"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Surunga, Jhapa",
+          "addressCountry": "NP"
+        },
+        "email": "mailto:sovereignkrishna111@gmail.com",
+        "telephone": "+9779749208803",
+        "knowsAbout": ["Web development", "Frontend development", "UI/UX design", "Content writing", "Digital strategy", "AI-assisted workflows", "Entrepreneurship"],
+        "affiliation": {"@id": "https://krishnabhattarai.name.np/#songoli"},
+        "sameAs": [
+          "https://x.com/sov_krishna",
+          "https://www.facebook.com/sovereign.krishna",
+          "https://www.instagram.com/sovereign.krishna_/",
+          "https://www.linkedin.com/in/krishna-bhattarai-663690349/",
+          "https://www.tiktok.com/@sovereign.krishna_"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://krishnabhattarai.name.np/#songoli",
+        "name": "SONGOLI",
+        "description": "A company founded and led by Krishna Bhattarai, focused on bringing digital ideas and business needs into practical solutions.",
+        "founder": {"@id": "https://krishnabhattarai.name.np/#person"},
+        "employee": {"@id": "https://krishnabhattarai.name.np/#person"}
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://krishnabhattarai.name.np/#website",
+        "url": "https://krishnabhattarai.name.np/",
+        "name": "Sovereign Krishna",
+        "alternateName": "Krishna Bhattarai",
+        "description": "The official personal website and professional portfolio of Sovereign Krishna (Krishna Bhattarai).",
+        "inLanguage": "en",
+        "publisher": {"@id": "https://krishnabhattarai.name.np/#person"}
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://krishnabhattarai.name.np/#profile",
+        "url": "https://krishnabhattarai.name.np/",
+        "name": "Sovereign Krishna | Krishna Bhattarai — Official Website",
+        "mainEntity": {"@id": "https://krishnabhattarai.name.np/#person"},
+        "about": {"@id": "https://krishnabhattarai.name.np/#person"},
+        "isPartOf": {"@id": "https://krishnabhattarai.name.np/#website"},
+        "inLanguage": "en"
+      }
     ]
   }
   </script>
-  <title>Sovereign Krishna — Krishna Bhattarai | Developer &amp; Entrepreneur</title>
+  <title>Sovereign Krishna | Krishna Bhattarai — Official Website &amp; Portfolio</title>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -79,6 +128,7 @@
       <a href="#skills" data-scroll class="u-link">Skills</a>
       <a href="#work" data-scroll class="u-link">Work</a>
       <a href="#journey" data-scroll class="u-link">Journey</a>
+      <a href="/about/" class="u-link">Biography</a>
     </nav>
     <a href="#contact" data-scroll class="nav__cta pill" data-magnetic>
       <span class="roll"><span>Let's talk</span><span aria-hidden="true">Let's talk</span></span>
@@ -157,7 +207,7 @@
           <div><dt>Location</dt><dd>Jhapa Surunga, Nepal</dd></div>
           <div><dt>Education</dt><dd>B-TECH</dd></div>
           <div><dt>Freelance</dt><dd>Available</dd></div>
-          <div><dt>Website</dt><dd><a href="https://www.krishnabhattarai.name.np/" target="_blank" rel="noopener noreferrer">krishnabhattarai.com.np ↗</a></dd></div>
+          <div><dt>Website</dt><dd><a href="https://krishnabhattarai.name.np/">krishnabhattarai.name.np ↗</a></dd></div>
           <div><dt>Email</dt><dd><a href="mailto:sovereignkrishna111@gmail.com">sovereignkrishna111@gmail.com</a></dd></div>
           <div><dt>Phone</dt><dd><a href="tel:+9779749208803">+977 9749208803</a></dd></div>
         </dl>
@@ -227,15 +277,15 @@
           <button class="filter" type="button" data-filter="Books" aria-pressed="false">Books</button>
         </div>
         <div class="project-grid">
-          <article class="project-tile" data-category="App"><div class="project-art"><img src="assets/app2.jpg" alt="" loading="lazy"><span>01 / APP</span><strong>01</strong><i></i></div><div class="project-caption"><div><h3>App 1</h3><p>Application concept</p></div><span aria-hidden="true">↗</span></div></article>
-          <article class="project-tile" data-category="App"><div class="project-art"><img src="assets/app3.jpg" alt="" loading="lazy"><span>02 / APP</span><strong>02</strong><i></i></div><div class="project-caption"><div><h3>App 2</h3><p>Application concept</p></div><span aria-hidden="true">↗</span></div></article>
-          <article class="project-tile" data-category="App"><div class="project-art"><img src="assets/app4.jpg" alt="" loading="lazy"><span>03 / APP</span><strong>03</strong><i></i></div><div class="project-caption"><div><h3>App 3</h3><p>Application concept</p></div><span aria-hidden="true">↗</span></div></article>
-          <article class="project-tile" data-category="Product"><div class="project-art"><img src="assets/product1.png" alt="" loading="lazy"><span>04 / PRODUCT</span><strong>04</strong><i></i></div><div class="project-caption"><div><h3>Product 1</h3><p>Product concept</p></div><span aria-hidden="true">↗</span></div></article>
-          <article class="project-tile" data-category="Product"><div class="project-art"><img src="assets/product2.png" alt="" loading="lazy"><span>05 / PRODUCT</span><strong>05</strong><i></i></div><div class="project-caption"><div><h3>Product 2</h3><p>Product concept</p></div><span aria-hidden="true">↗</span></div></article>
-          <article class="project-tile" data-category="Product"><div class="project-art"><img src="assets/product3.png" alt="" loading="lazy"><span>06 / PRODUCT</span><strong>06</strong><i></i></div><div class="project-caption"><div><h3>Product 3</h3><p>Product concept</p></div><span aria-hidden="true">↗</span></div></article>
+          <article class="project-tile" data-category="App"><div class="project-art"><img src="assets/app2.jpg" alt="Sovereign Krishna application concept 1 visual" width="900" height="600" loading="lazy"><span>01 / APP</span><strong>01</strong><i></i></div><div class="project-caption"><div><h3>App 1</h3><p>Application concept</p></div><span aria-hidden="true">↗</span></div></article>
+          <article class="project-tile" data-category="App"><div class="project-art"><img src="assets/app3.jpg" alt="Sovereign Krishna application concept 2 visual" width="900" height="600" loading="lazy"><span>02 / APP</span><strong>02</strong><i></i></div><div class="project-caption"><div><h3>App 2</h3><p>Application concept</p></div><span aria-hidden="true">↗</span></div></article>
+          <article class="project-tile" data-category="App"><div class="project-art"><img src="assets/app4.jpg" alt="Sovereign Krishna application concept 3 visual" width="900" height="600" loading="lazy"><span>03 / APP</span><strong>03</strong><i></i></div><div class="project-caption"><div><h3>App 3</h3><p>Application concept</p></div><span aria-hidden="true">↗</span></div></article>
+          <article class="project-tile" data-category="Product"><div class="project-art"><img src="assets/product1.png" alt="Sovereign Krishna product concept 1 visual" width="900" height="600" loading="lazy"><span>04 / PRODUCT</span><strong>04</strong><i></i></div><div class="project-caption"><div><h3>Product 1</h3><p>Product concept</p></div><span aria-hidden="true">↗</span></div></article>
+          <article class="project-tile" data-category="Product"><div class="project-art"><img src="assets/product2.png" alt="Sovereign Krishna product concept 2 visual" width="900" height="600" loading="lazy"><span>05 / PRODUCT</span><strong>05</strong><i></i></div><div class="project-caption"><div><h3>Product 2</h3><p>Product concept</p></div><span aria-hidden="true">↗</span></div></article>
+          <article class="project-tile" data-category="Product"><div class="project-art"><img src="assets/product3.png" alt="Sovereign Krishna product concept 3 visual" width="900" height="600" loading="lazy"><span>06 / PRODUCT</span><strong>06</strong><i></i></div><div class="project-caption"><div><h3>Product 3</h3><p>Product concept</p></div><span aria-hidden="true">↗</span></div></article>
           <article class="project-tile" data-category="Books"><div class="project-art"><img src="assets/book1.webp" alt="The 48 Laws of Power by Robert Greene book cover" loading="lazy"><span>07 / BOOKS</span><strong>Aa</strong><i></i></div><div class="project-caption"><div><h3>The 48 Laws of Power</h3><p>Robert Greene · Book cover</p></div><span aria-hidden="true">↗</span></div></article>
-          <article class="project-tile" data-category="Books"><div class="project-art"><img src="assets/book%202.webp" alt="" loading="lazy"><span>08 / BOOKS</span><strong>Aa</strong><i></i></div><div class="project-caption"><div><h3>Book 2</h3><p>Book concept</p></div><span aria-hidden="true">↗</span></div></article>
-          <article class="project-tile" data-category="Books"><div class="project-art"><img src="assets/book3.jpg" alt="" loading="lazy"><span>09 / BOOKS</span><strong>Aa</strong><i></i></div><div class="project-caption"><div><h3>Book 3</h3><p>Book concept</p></div><span aria-hidden="true">↗</span></div></article>
+          <article class="project-tile" data-category="Books"><div class="project-art"><img src="assets/book%202.webp" alt="Sovereign Krishna book concept 2 cover visual" width="900" height="600" loading="lazy"><span>08 / BOOKS</span><strong>Aa</strong><i></i></div><div class="project-caption"><div><h3>Book 2</h3><p>Book concept</p></div><span aria-hidden="true">↗</span></div></article>
+          <article class="project-tile" data-category="Books"><div class="project-art"><img src="assets/book3.jpg" alt="Sovereign Krishna book concept 3 cover visual" width="900" height="600" loading="lazy"><span>09 / BOOKS</span><strong>Aa</strong><i></i></div><div class="project-caption"><div><h3>Book 3</h3><p>Book concept</p></div><span aria-hidden="true">↗</span></div></article>
         </div>
         <p class="project-note">Some project names are placeholders; update them with the actual project names and details before publishing.</p>
       </div>
@@ -314,6 +364,11 @@
       <footer class="footer wrap">
         <p>© <span id="year">2026</span> Sovereign Krishna</p>
         <p>Developer · Entrepreneur · Jhapa, Nepal</p>
+        <nav aria-label="Knowledge pages">
+          <a href="/about/" class="u-link">Biography</a>
+          <a href="/projects/" class="u-link">Projects</a>
+          <a href="/songoli/" class="u-link">SONGOLI</a>
+        </nav>
         <a href="#top" data-scroll class="u-link">Back to top ↑</a>
       </footer>
     </section>
