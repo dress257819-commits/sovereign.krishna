@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sovereign Krishna — Documentation</title>
+  <meta name="description" content="Technical documentation for the Sovereign Krishna personal portfolio website.">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <button class="mobile-toggle" id="mobileToggle" type="button" aria-expanded="false">Menu</button>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="./index.html"><span class="brand-mark">SK</span><span>Sovereign Krishna<small>Documentation</small></span></a>
+    <label class="search">
+      <span aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="Search documentation" autocomplete="off">
+    </label>
+    <nav aria-label="Documentation navigation">
+      <p>Introduction</p>
+      <a href="./index.html" class="active">Documentation home</a>
+      <a href="./getting-started.md">Getting started</a>
+      <p>Project</p>
+      <a href="./architecture.md">Architecture</a>
+      <a href="./design-system.md">Design system</a>
+      <a href="./features.md">Features</a>
+      <p>Operations</p>
+      <a href="./seo.md">SEO infrastructure</a>
+      <a href="./deployment.md">Deployment</a>
+      <a href="./maintenance.md">Maintenance</a>
+      <a href="./troubleshooting.md">Troubleshooting</a>
+      <p>Reference</p>
+      <a href="./changelog.md">Changelog</a>
+      <a href="./roadmap.md">Roadmap</a>
+      <a href="./faq.md">FAQ</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="breadcrumbs"><a href="../">Repository</a><span>/</span><span>Documentation</span></div>
+    <section class="hero-doc">
+      <div>
+        <span class="eyebrow">Developer guide · v1.0</span>
+        <h1>Build and maintain<br><em>Sovereign Krishna.</em></h1>
+        <p>The complete technical guide to the architecture, design, features, SEO infrastructure, deployment, and maintenance of the official personal portfolio.</p>
+        <div class="hero-actions">
+          <a class="primary" href="./getting-started.md">Start building <span>→</span></a>
+          <a class="secondary" href="../" target="_blank" rel="noopener">View repository <span>↗</span></a>
+        </div>
+      </div>
+      <div class="preview">
+        <div class="preview-bar"><i></i><i></i><i></i><span>krishnabhattarai.name.np</span></div>
+        <img src="./assets/screenshots/homepage-desktop.png" alt="Screenshot of the Sovereign Krishna homepage">
+      </div>
+    </section>
+    <section class="quick-grid" id="quickGrid">
+      <article data-search="getting started local python server setup install run">
+        <span>01</span><h2>Getting started</h2><p>Prerequisites, local serving, editing, and verification.</p><a href="./getting-started.md">Read guide →</a>
+      </article>
+      <article data-search="architecture repository folders html css javascript pages flow">
+        <span>02</span><h2>Architecture</h2><p>Repository structure and website request flow.</p><a href="./architecture.md">Explore system →</a>
+      </article>
+      <article data-search="seo metadata schema sitemap robots search console canonical open graph">
+        <span>03</span><h2>SEO infrastructure</h2><p>Metadata, structured data, indexing, and maintenance.</p><a href="./seo.md">Review SEO →</a>
+      </article>
+      <article data-search="deployment github pages cname dns https domain build release">
+        <span>04</span><h2>Deployment</h2><p>GitHub Pages, custom domain, DNS, and rollback.</p><a href="./deployment.md">Deploy safely →</a>
+      </article>
+      <article data-search="design system typography colors responsive components css">
+        <span>05</span><h2>Design system</h2><p>Visual tokens, layout, components, and motion.</p><a href="./design-system.md">Inspect design →</a>
+      </article>
+      <article data-search="features navigation hero intro projects form contact animations">
+        <span>06</span><h2>Features</h2><p>Homepage behavior and supporting public pages.</p><a href="./features.md">See features →</a>
+      </article>
+    </section>
+    <footer class="doc-footer"><span>Last updated · 17 December 2026</span><a href="../">Open live repository ↗</a></footer>
+  </main>
+  <script src="docs.js"></script>
+</body>
+</html>
