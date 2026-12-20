@@ -110,6 +110,7 @@
 
   const loader = $('#loader');
   const fxCanvas = $('#fx');
+  if (window.CRIntro) window.CRIntro.bindHeroPortrait();
   if (!hasGsap || reduceMotion) {
     loader.remove();
     fxCanvas.remove();
@@ -141,8 +142,16 @@
 
   const heroChars = $$('.hero__name .char');
   const heroFades = $$('.hero__top > *, .hero .fade-up');
+  const heroPortrait = $('.hero__portrait-figure');
   gsap.set(heroChars, { yPercent: 115 });
   gsap.set(heroFades, { opacity: 0, y: 24 });
+  gsap.set(heroPortrait, {
+    autoAlpha: 0,
+    y: 48,
+    scale: 0.94,
+    filter: 'blur(14px)',
+    transformOrigin: '50% 100%',
+  });
   const highlight = $('#heroHl');
   const highlightBg = $('.hl__bg', highlight);
   const highlightChars = $$('.char', highlight);
@@ -152,8 +161,18 @@
   const intro = gsap.timeline({ paused: true })
     .to(heroChars, { yPercent: 0, duration: 1.5, ease: 'expo.out', stagger: 0.04 })
     .to(heroFades, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08 }, '-=1.2')
+    .to(heroPortrait, {
+      autoAlpha: 1,
+      y: 0,
+      scale: 1,
+      filter: 'blur(0px)',
+      duration: 1.55,
+      ease: 'expo.out',
+    }, 0.2)
     .to(highlightBg, { scaleX: 1, duration: 0.9, ease: 'expo.inOut' }, 0.95)
     .to(highlightChars, { color: '#f2f0eb', duration: 0.25, ease: 'none', stagger: 0.09 }, 1.15);
+
+  const isCrawler = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview/i.test(navigator.userAgent);
 
   let highlightBusy = false;
   highlight.addEventListener('mouseenter', () => {
@@ -167,7 +186,6 @@
       .to(highlightChars, { color: '#f2f0eb', duration: 0.2, stagger: 0.06 }, '<0.05');
   });
 
-  const isCrawler = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview/i.test(navigator.userAgent);
   const shouldPlayIntro = window.__playIntro === true;
 
   if (shouldPlayIntro && !isCrawler && window.CRIntro) {

@@ -142,10 +142,13 @@
   const mouse = { x: 0, y: 0, inside: false, lastMove: 0, down: false };
   let lastIdle = 0;
 
-  // Get out of the way while the mouse button is held, or while the pointer is
-  // over highlighted text (so it never covers what someone is reading or copying).
+  // Get out of the way while the mouse button is held, over highlighted text,
+  // or over the hero portrait (where the bat blast provides the hover effect).
   let hidden = false;
   const SELECTION_PAD = 12; // px around highlighted text that still counts as "over" it
+  const overHeroPortrait = () => Boolean(
+    document.elementFromPoint(mouse.x, mouse.y)?.closest('.hero__portrait-figure'),
+  );
   const overSelection = () => {
     const sel = document.getSelection();
     if (!sel || sel.isCollapsed || !sel.rangeCount || !sel.toString().trim()) return false;
@@ -158,7 +161,7 @@
     return false;
   };
   const updateHidden = () => {
-    const next = mouse.down || overSelection();
+    const next = mouse.down || overSelection() || overHeroPortrait();
     if (next === hidden) return;
     hidden = next;
     stage.classList.toggle('is-off', hidden);

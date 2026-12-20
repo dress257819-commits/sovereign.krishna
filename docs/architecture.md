@@ -35,7 +35,6 @@ flowchart TD
 ├── CNAME
 ├── robots.txt
 ├── sitemap.xml
-├── favicon.svg
 ├── assets/
 ├── about/index.html
 ├── projects/index.html
