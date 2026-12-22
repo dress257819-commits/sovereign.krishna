@@ -785,7 +785,6 @@ button { font: inherit; color: inherit; }
 .hero__bottom {
   align-items: flex-end;
   padding-top: 18px;
-  border-top: 1px solid var(--line);
 }
 .hero__intro { max-width: 530px; font-size: clamp(16px, 1.45vw, 20px); }
 .hero__scroll { color: var(--ink); }
@@ -1054,41 +1053,18 @@ button { font: inherit; color: inherit; }
   position: relative;
   z-index: 5;
   align-items: flex-end;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
+  padding-top: 18px;
 }
-.hero__intro-wrap {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 18px;
-  max-width: 610px;
-}
-.hero__intro-label {
-  padding-top: 7px;
-  color: var(--ink);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .12em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.hero__intro-label::before {
-  display: inline-block;
-  width: 26px;
-  height: 2px;
-  margin-right: 10px;
-  background: var(--accent);
-  vertical-align: middle;
-  content: "";
-}
+.hero__intro-label { display: none; }
 .hero__intro {
   max-width: 470px;
   font-size: clamp(18px, 1.55vw, 22px);
   line-height: 1.35;
   letter-spacing: -.025em;
 }
+.hero__intro-line { display: block; }
+.hero__scroll { color: var(--ink); }
+.hero__scroll-line { background: var(--line); }
 .hero__scroll-line::after { background: var(--ink); }
 
 @media (min-width: 901px) {
@@ -1152,14 +1128,26 @@ button { font: inherit; color: inherit; }
     width: min(100%, 420px);
     margin: 4vh auto 0;
   }
-  .hero__bottom { flex-direction: column; align-items: flex-start; gap: 28px; }
-  .hero__intro-wrap {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    max-width: 100%;
+  .hero__bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero__intro-label {
+    display: block;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    line-height: 1.4;
+    text-transform: uppercase;
   }
-  .hero__intro-label { padding-top: 0; }
-  .hero__intro { max-width: 420px; font-size: 17px; }
+  .hero__intro-label::before {
+    display: inline-block;
+    width: 26px;
+    height: 2px;
+    margin-right: 10px;
+    background: var(--accent);
+    vertical-align: middle;
+    content: "";
+  }
+  .hero__intro-line { display: inline; }
   .hero__scroll { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

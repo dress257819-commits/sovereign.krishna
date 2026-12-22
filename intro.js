@@ -1,8 +1,8 @@
 /*
   Opening sequence.
   1. The loader portrait rises with an ember aura while the counter runs to 100.
-  2. The loader dissolves into ash and bats; hovering the hero portrait releases
-     repeated bat bursts until the pointer leaves.
+  2. The loader dissolves into ash and bats; the first hero portrait hover releases
+     one bat burst for the current page load.
   Exposes window.CRIntro.run({ onReveal, onDone }) and hero burst helpers.
 */
 (() => {
@@ -41,7 +41,8 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const image = document.getElementById('heroPortrait');
     const figure = image && image.closest('.hero__portrait-figure');
-    if (!image || !figure || figure.dataset.hovering !== 'true' || figure.dataset.bursting === 'true') return;
+    if (!image || !figure || figure.dataset.hovering !== 'true' ||
+        figure.dataset.bursting === 'true' || figure.dataset.burstPlayed === 'true') return;
 
     const start = () => {
       if (figure.dataset.hovering !== 'true') return;
@@ -56,6 +57,7 @@
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
+      figure.dataset.burstPlayed = 'true';
       figure.dataset.bursting = 'true';
       canvas.className = 'hero__burst-canvas';
       canvas.setAttribute('aria-hidden', 'true');
@@ -94,9 +96,7 @@
       };
       spawnBats(24);
 
-      const startTime = performance.now();
-      let previousTime = startTime;
-      let nextWave = 0.75;
+      let previousTime = performance.now();
       let frameId = 0;
       const cleanup = () => {
         cancelAnimationFrame(frameId);
@@ -107,15 +107,9 @@
       window.addEventListener('resize', cleanup, { once: true });
 
       const frame = (now) => {
-        const elapsed = (now - startTime) / 1000;
         const dt = Math.min((now - previousTime) / 1000, 0.05);
         previousTime = now;
         ctx.clearRect(0, 0, width + margin * 2, height + margin * 2);
-        const hovering = figure.dataset.hovering === 'true';
-        if (hovering && elapsed >= nextWave) {
-          spawnBats(8);
-          nextWave = elapsed + 0.75;
-        }
 
         ctx.save();
         ctx.beginPath();
@@ -146,7 +140,7 @@
         }
         ctx.restore();
 
-        if (hovering || bats.length > 0) frameId = requestAnimationFrame(frame);
+        if (bats.length > 0) frameId = requestAnimationFrame(frame);
         else cleanup();
       };
       frameId = requestAnimationFrame(frame);
