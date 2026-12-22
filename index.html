@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -161,7 +161,7 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="hero__top">
-        <p>Web developer &amp; entrepreneur<br><span class="muted">Digital products · Practical business building</span></p>
+        <p>I’m a <span class="hero__role-slot" aria-label="Developer, Designer, Entrepreneur, Speaker"><span class="hero__role" id="heroRole" aria-hidden="true">Developer</span></span><br><span class="muted">Digital products · Practical business building</span></p>
         <p class="hero__time">Jhapa, Nepal<br><span class="muted" id="localTime">--:--</span></p>
       </div>
 
@@ -171,43 +171,42 @@
       </h1>
 
       <figure class="hero__portrait-figure" aria-label="Portrait of Krishna Bhattarai">
-        <img id="heroPortrait" src="assets/hero-portrait.png" alt="Krishna Bhattarai smiling in a black suit" width="965" height="1166" fetchpriority="high">
+        <img id="heroPortrait" src="assets/hero-portrait.png?v=2" alt="Krishna Bhattarai smiling in a black suit" width="965" height="1166" fetchpriority="high">
         <nav class="hero__socials" aria-label="Social profiles">
-          <div class="hero__social-orbit hero__social-orbit--outer">
-            <a class="hero__social-link hero__social-link--top" href="https://www.linkedin.com/in/krishna-bhattarai-nepal/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="3" y="19" fill="currentColor" font-family="Arial, sans-serif" font-size="18" font-weight="700">in</text></svg></span>
-            </a>
-            <a class="hero__social-link hero__social-link--right" href="https://www.facebook.com/sovereign.krishna" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="8" y="21" fill="currentColor" font-family="Arial, sans-serif" font-size="23" font-weight="700">f</text></svg></span>
-            </a>
-            <a class="hero__social-link hero__social-link--bottom" href="https://www.tiktok.com/@sovereign.krishna" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-              <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.5-4.14v3.27a1.1 1.1 0 1 0 .4.87V3h3.1c.2 2.28 1.45 3.7 3.9 4.12v3.13A8.3 8.3 0 0 1 14 8.7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg></span>
-            </a>
-            <a class="hero__social-link hero__social-link--left" href="https://www.instagram.com/sovereign.krishna/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.8" r="1.1" fill="currentColor"/></svg></span>
-            </a>
-          </div>
-          <div class="hero__social-orbit hero__social-orbit--inner">
-            <a class="hero__social-link hero__social-link--top" href="https://github.com/sovereignkrishna" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.3a11.5 11.5 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></span>
-            </a>
-            <a class="hero__social-link hero__social-link--right" href="https://snapchat.com/add/krishna_k111s" target="_blank" rel="noopener noreferrer" aria-label="Snapchat">
-              <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5c-2.6 0-4.4 2.1-4.4 4.8 0 1.1.2 2.2.5 3.2-.3.5-.8.8-1.4 1.1-.6.3-1.2.6-2.2.6-.3 0-.5.2-.5.5 0 .4.6.7 1.4.9.4.1.8.2 1.1.4-.2.5-.6 1-1.2 1.3-.4.2-.8.4-1.3.5-.3.1-.4.3-.4.5 0 .4.6.8 1.8.8 1 1.3 2.6 2 4.1 2.1 1.5-.1 3.1-.8 4.1-2.1 1.2 0 1.8-.4 1.8-.8 0-.2-.1-.4-.4-.5-.5-.1-.9-.3-1.3-.5-.6-.3-1-.8-1.2-1.3.3-.2.7-.3 1.1-.4.8-.2 1.4-.5 1.4-.9 0-.3-.2-.5-.5-.5-1 0-1.6-.3-2.2-.6-.6-.3-1.1-.6-1.4-1.1.3-1 .5-2.1.5-3.2 0-2.7-1.8-4.8-4.4-4.8z"/></svg></span>
-            </a>
-            <a class="hero__social-link hero__social-link--bottom" href="https://x.com/sov_krishna" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2h3.3l-7.2 8.3 8.5 11.7h-6.7l-5.3-7.2-6.3 7.2H1.9l7.7-8.8L1.5 2h6.9l4.8 6.7L18.9 2zm-1.2 18h1.8L7.6 3.9H5.7L17.7 20z"/></svg></span>
-            </a>
-            <a class="hero__social-link hero__social-link--left" href="https://www.threads.com/@sovereign._.krishna" target="_blank" rel="noopener noreferrer" aria-label="Threads">
-              <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="2" y="19" fill="currentColor" font-family="Arial, sans-serif" font-size="20" font-weight="600">@</text></svg></span>
-            </a>
-          </div>
+          <a class="hero__social-link" data-orbit="outer" data-phase="0" data-period="34" data-direction="1" href="https://www.instagram.com/sovereign.krishna/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.8" r="1.1" fill="currentColor"/></svg></span>
+            <span class="hero__social-tooltip" aria-hidden="true">Instagram</span>
+          </a>
+          <a class="hero__social-link" data-orbit="outer" data-phase="2.094" data-period="34" data-direction="1" href="https://www.facebook.com/sovereign.krishna" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="8" y="21" fill="currentColor" font-family="Arial, sans-serif" font-size="23" font-weight="700">f</text></svg></span>
+            <span class="hero__social-tooltip" aria-hidden="true">Facebook</span>
+          </a>
+          <a class="hero__social-link" data-orbit="outer" data-phase="4.188" data-period="36" data-direction="-1" href="https://www.threads.com/@sovereign._.krishna" target="_blank" rel="noopener noreferrer" aria-label="Threads">
+            <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="2" y="19" fill="currentColor" font-family="Arial, sans-serif" font-size="20" font-weight="600">@</text></svg></span>
+            <span class="hero__social-tooltip" aria-hidden="true">Threads</span>
+          </a>
+          <a class="hero__social-link" data-orbit="middle" data-phase=".55" data-period="24" data-direction="-1" href="https://github.com/sovereignkrishna" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.3a11.5 11.5 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></span>
+            <span class="hero__social-tooltip" aria-hidden="true">GitHub</span>
+          </a>
+          <a class="hero__social-link" data-orbit="middle" data-phase="2.64" data-period="26" data-direction="1" href="https://www.linkedin.com/in/krishna-bhattarai-nepal/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="3" y="19" fill="currentColor" font-family="Arial, sans-serif" font-size="18" font-weight="700">in</text></svg></span>
+            <span class="hero__social-tooltip" aria-hidden="true">LinkedIn</span>
+          </a>
+          <a class="hero__social-link" data-orbit="middle" data-phase="4.73" data-period="28" data-direction="-1" href="https://x.com/sov_krishna" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <span class="hero__social-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2h3.3l-7.2 8.3 8.5 11.7h-6.7l-5.3-7.2-6.3 7.2H1.9l7.7-8.8L1.5 2h6.9l4.8 6.7L18.9 2zm-1.2 18h1.8L7.6 3.9H5.7L17.7 20z"/></svg></span>
+            <span class="hero__social-tooltip" aria-hidden="true">X</span>
+          </a>
         </nav>
       </figure>
 
       <div class="hero__bottom">
-        <p class="hero__intro fade-up">
-          I'm Krishna Bhattarai, a web developer and entrepreneur building useful digital products and practical solutions for businesses in Nepal.
-        </p>
+        <div class="hero__intro-wrap fade-up">
+          <p class="hero__intro-label">Krishna Bhattarai</p>
+          <p class="hero__intro">
+            Web developer &amp; entrepreneur building useful digital products and practical solutions for businesses in Nepal.
+          </p>
+        </div>
         <a href="#about" data-scroll class="hero__scroll fade-up" aria-label="Scroll down">
           <span>Scroll</span>
           <span class="hero__scroll-line"></span>

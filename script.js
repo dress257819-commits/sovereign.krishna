@@ -20,6 +20,176 @@
   updateTime();
   window.setInterval(updateTime, 15000);
 
+  const initHeroConstellation = () => {
+    const figure = $('.hero__portrait-figure');
+    if (!figure) return;
+    const portrait = $('img', figure);
+    const links = $$('.hero__social-link', figure);
+    if (!links.length) return;
+
+    const orbitConfig = {
+      outer: { radiusX: .56, radiusY: .47, centerY: .57, tilt: -7, eccentricity: 1.04 },
+      middle: { radiusX: .48, radiusY: .27, centerY: .60, tilt: 9, eccentricity: .96 },
+    };
+    const states = links.map((link) => ({
+      link,
+      orbit: orbitConfig[link.dataset.orbit] || orbitConfig.outer,
+      phase: Number(link.dataset.phase) || 0,
+      velocity: (Math.PI * 2 / (Number(link.dataset.period) || 34)) * (Number(link.dataset.direction) || 1),
+      hover: false,
+      focus: false,
+      speed: 1,
+      hoverScale: 1,
+    }));
+    let frame = 0;
+    let lastTime = performance.now();
+    let isVisible = true;
+
+    const setActive = (state) => {
+      state.link.classList.toggle('is-active', state.hover || state.focus);
+    };
+
+    states.forEach((state) => {
+      state.link.addEventListener('pointerenter', () => {
+        state.hover = true;
+        setActive(state);
+      });
+      state.link.addEventListener('pointerleave', () => {
+        state.hover = false;
+        setActive(state);
+      });
+      state.link.addEventListener('focus', () => {
+        state.focus = true;
+        setActive(state);
+      });
+      state.link.addEventListener('blur', () => {
+        state.focus = false;
+        setActive(state);
+      });
+    });
+
+    const render = (time, delta, staticFrame = false) => {
+      const width = figure.clientWidth;
+      const height = figure.clientHeight;
+      if (!width || !height) return;
+      const figureRect = figure.getBoundingClientRect();
+      const portraitRect = portrait ? portrait.getBoundingClientRect() : figureRect;
+      const visualLeft = portraitRect.left - figureRect.left;
+      const visualTop = portraitRect.top - figureRect.top;
+      const visualWidth = portraitRect.width;
+      const visualHeight = portraitRect.height;
+      const sunX = visualLeft + visualWidth * .50;
+
+      states.forEach((state) => {
+        const orbit = state.orbit;
+        const targetSpeed = state.hover || state.focus ? .12 : 1;
+        const targetScale = state.hover || state.focus ? 1.16 : 1;
+        state.speed += (targetSpeed - state.speed) * (1 - Math.exp(-delta * 9));
+        state.hoverScale += (targetScale - state.hoverScale) * (1 - Math.exp(-delta * 12));
+
+        if (!staticFrame) {
+          state.phase += delta * state.velocity * state.speed;
+          state.phase %= Math.PI * 2;
+        }
+
+        const angle = state.phase;
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        const tilt = orbit.tilt * Math.PI / 180;
+        const compact = width < 650;
+        const radiusX = orbit.radiusX * (compact ? .82 : 1);
+        const radiusY = orbit.radiusY * (compact ? .88 : 1);
+        const localX = cos * width * radiusX;
+        const localY = sin * height * radiusY * orbit.eccentricity;
+        const centerY = visualTop + visualHeight * orbit.centerY;
+        const x = sunX + localX * Math.cos(tilt) - localY * Math.sin(tilt);
+        const y = centerY + localX * Math.sin(tilt) + localY * Math.cos(tilt);
+        const depth = (sin + 1) * .5;
+        const scale = (.82 + depth * .18) * state.hoverScale;
+        const opacity = .54 + depth * .46;
+        state.link.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`;
+        state.link.style.opacity = opacity.toFixed(3);
+        state.link.style.zIndex = depth > .52 ? '4' : '2';
+        state.link.style.filter = `drop-shadow(0 ${5 + depth * 7}px ${8 + depth * 10}px rgba(18,18,18,${.10 + depth * .12}))`;
+      });
+    };
+
+    const tick = (time) => {
+      const delta = Math.min((time - lastTime) / 1000, .05);
+      lastTime = time;
+      render(time, delta);
+      if (isVisible) frame = requestAnimationFrame(tick);
+      else frame = 0;
+    };
+
+    const start = () => {
+      if (frame || reduceMotion) return;
+      lastTime = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    if (reduceMotion) {
+      render(0, 0, true);
+    } else {
+      render(0, 0, true);
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          isVisible = entries[0].isIntersecting;
+          if (isVisible) start();
+          else stop();
+        }, { rootMargin: '120px 0px' });
+        observer.observe($('#top'));
+      }
+      start();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else if (isVisible) start();
+      });
+    }
+  };
+
+  initHeroConstellation();
+
+  const roleElement = $('#heroRole');
+  const roles = ['Developer', 'Designer', 'Entrepreneur', 'Speaker'];
+  if (roleElement && !reduceMotion) {
+    let roleIndex = 0;
+    let characterIndex = roles[0].length;
+    let deleting = true;
+
+    const animateRole = () => {
+      const role = roles[roleIndex];
+      if (deleting) {
+        characterIndex -= 1;
+        roleElement.textContent = role.slice(0, characterIndex);
+        if (characterIndex === 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          window.setTimeout(animateRole, 220);
+        } else {
+          window.setTimeout(animateRole, 38);
+        }
+        return;
+      }
+
+      const nextRole = roles[roleIndex];
+      characterIndex += 1;
+      roleElement.textContent = nextRole.slice(0, characterIndex);
+      if (characterIndex === nextRole.length) {
+        deleting = true;
+        window.setTimeout(animateRole, 1550);
+      } else {
+        window.setTimeout(animateRole, 72);
+      }
+    };
+
+    window.setTimeout(animateRole, 1550);
+  }
+
   const splitIntoCharacters = (element) => {
     [...element.childNodes].forEach((node) => {
       if (node.nodeType === Node.TEXT_NODE) {
