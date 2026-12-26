@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://krishnabhattarai.name.np/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://krishnabhattarai.name.np/assets/krishna-bhattarai-seo-portrait.jpg</image:loc></image:image>
+    <image:image><image:loc>https://krishnabhattarai.name.np/assets/hero-portrait.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://krishnabhattarai.name.np/about/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://krishnabhattarai.name.np/assets/krishna-bhattarai-seo-portrait.jpg</image:loc></image:image>
+    <image:image><image:loc>https://krishnabhattarai.name.np/assets/hero-portrait.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://krishnabhattarai.name.np/projects/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://krishnabhattarai.name.np/songoli/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

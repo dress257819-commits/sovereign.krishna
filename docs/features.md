@@ -7,13 +7,13 @@ Last updated: 17 December 2026
 The homepage is the primary portfolio view. It contains:
 
 - Cinematic portrait loader
-- Editorial name hero
+- Living-sky hero with a draggable sun that switches day and night
 - Kathmandu local time
 - About and personal details
 - Animated work-area marquee
 - Skill progress summary
 - Learning and career journey
-- Project gallery with category filters
+- Pinned 3D project stage
 - Services and testimonial sections
 - Social links and contact form
 
@@ -21,15 +21,15 @@ The homepage is the primary portfolio view. It contains:
 
 Desktop navigation provides anchor links and a link to `/about/`. At 820px and below, the navigation links and CTA are replaced by a Menu button. Opening the menu reveals mobile links and social links.
 
-## Project gallery
+## Project stage
 
-The project section uses data attributes:
+Each project is a list item in `#show`:
 
 ```html
-<article class="project-tile" data-category="App">
+<li class="piece" data-kind="app" data-parts="wallet" style="--a:#6d2fb5;--b:#1c0b36">
 ```
 
-Buttons use `data-filter="All"`, `App`, `Product`, or `Books`. The script toggles the `hidden` attribute and reapplies ScrollTrigger where needed.
+`showcase.js` pins the section and moves through the projects as the page scrolls. `data-parts` names three layers in `assets/work/` (`wallet-1.webp` to `wallet-3.webp`), `data-kind` picks phones or dashboard panels, and `--a` / `--b` set the backdrop. With reduced motion, or without GSAP, the same list is shown as a plain grid.
 
 The repository explicitly identifies supplied project entries as concepts or placeholders. No live project URL or completed commercial claim is implied.
 

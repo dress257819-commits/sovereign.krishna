@@ -30,6 +30,8 @@ To stop the server, press `Ctrl+C`.
 | `/index.html` | Main portfolio homepage |
 | `/styles.css` | Shared visual styles |
 | `/script.js` | Homepage interactions and animations |
+| `/hero.css`, `/hero.js` | Homepage hero: sky, sun slider, name and portrait |
+| `/showcase.js` | Selected work stage and project viewer |
 | `/intro.js` | Cinematic loader and reveal sequence |
 | `/cursor-trail.js` | Fine-pointer cursor trail |
 | `/about/` | Public biography |

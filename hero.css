@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Hero: a natural sky over the hills of Jhapa.
+   Back to front: sky, sun or moon, ridges, name, portrait, copy.
+   hero.js moves the sun and fades the skies; everything here is transform and
+   opacity, so it stays light.
+   ========================================================================== */
+.hero {
+  --sun: clamp(120px, 10.5vw, 210px);
+  --ridge: 58, 74, 92;
+  position: relative; isolation: isolate;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: max(100svh, 620px);
+  padding: calc(var(--nav-h) + 24px) var(--gutter) 36px;
+  overflow: clip;
+}
+[data-theme="night"] .hero { --ridge: 5, 6, 11; }
+
+/* ---------- Sky ---------- */
+.air, .air__day, .air__dawn, .air__dusk, .air__night { position: absolute; inset: 0; }
+.air { z-index: 0; overflow: hidden; pointer-events: none; }
+.air__day { background: linear-gradient(#cfdfe8, #e3e9e7 34%, #f6e9da 66%, #fbe3cd 82%); }
+.air__dawn, .air__dusk, .air__night { opacity: 0; will-change: opacity; }
+.air__dawn { background: linear-gradient(#c9d3e3, #ecd5d3 38%, #fcd3b4 68%, #ffe2bd 84%); }
+.air__dusk { background: linear-gradient(#8f9dbd, #d9a6a4 34%, #f5a777 58%, #ffc68b 78%); }
+.air__night { background: linear-gradient(#090b16, #10142a 44%, #251f38 72%, #3a2a3a 86%); }
+.air__night::before, .air__night::after {
+  content: ""; position: absolute; inset: 0 0 30%;
+  background-image:
+    radial-gradient(circle at 12% 18%, #fff 0 .9px, transparent 1.5px), radial-gradient(circle at 37% 62%, #ffe9d2 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 58% 24%, #fff 0 1.2px, transparent 1.9px), radial-gradient(circle at 81% 71%, #dfe6ff 0 .9px, transparent 1.5px),
+    radial-gradient(circle at 91% 33%, #ffd9bd 0 .8px, transparent 1.4px), radial-gradient(circle at 24% 88%, #fff 0 .7px, transparent 1.3px);
+  background-size: 390px 330px; opacity: .8;
+}
+.air__night::after { background-size: 610px 520px; background-position: 130px 90px; animation: twinkle 5s ease-in-out infinite alternate; }
+.is-away .air__night::after { animation: none; }
+@keyframes twinkle { to { opacity: .2; } }
+
+.air__glow, .air__sun, .sun, .sun-label { position: absolute; left: 0; top: 0; will-change: transform; }
+.air__glow { width: calc(var(--sun) * 6); aspect-ratio: 1; }
+.air__glow--noon { background: radial-gradient(closest-side, rgba(255, 246, 220, .95), rgba(255, 233, 190, .5) 26%, rgba(255, 226, 180, .16) 58%, transparent); }
+.air__glow--dusk { background: radial-gradient(closest-side, rgba(255, 158, 84, .85), rgba(255, 140, 84, .34) 34%, rgba(255, 140, 90, .1) 64%, transparent); opacity: 0; }
+.air__glow--moon { background: radial-gradient(closest-side, rgba(214, 222, 255, .34), rgba(190, 200, 255, .1) 36%, transparent 80%); opacity: 0; }
+.air__sun { width: var(--sun); aspect-ratio: 1; }
+.air__sun > * { position: absolute; inset: 0; border-radius: 50%; }
+.air__noon { background: radial-gradient(circle, #fffdf4 30%, #ffefc4 62%, #ffdc98); }
+.air__red { background: linear-gradient(#ffc070, #ff8a48 55%, #f0592e); opacity: 0; }
+.air__moon { inset: 9%; opacity: 0; background: radial-gradient(circle at 30% 35%, transparent 55%, #f6efe0 56.5%); rotate: -10deg; }
+
+/* Far snow, middle hills, tea-garden slopes; each one is a tint of the sky behind it */
+.air__ridges { position: absolute; left: 0; bottom: 0; width: 100%; height: 46%; }
+.air__ridges path { fill: rgb(var(--ridge)); transition: fill .6s; }
+.air__ridges path:nth-child(1) { fill-opacity: .1; }
+.air__ridges path:nth-child(2) { fill-opacity: .12; }
+.air__ridges path:nth-child(3) { fill-opacity: .13; }
+[data-theme="night"] .air__ridges path:nth-child(1) { fill-opacity: .34; }
+[data-theme="night"] .air__ridges path:nth-child(2) { fill-opacity: .5; }
+[data-theme="night"] .air__ridges path:nth-child(3) { fill-opacity: .6; }
+/* Mist: every sky settles into the page below */
+.air::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(transparent, var(--paper) 94%); }
+
+/* The grip sits above the portrait, so the sun can be caught even behind him */
+.sun { z-index: 5; width: var(--sun); height: var(--sun); border-radius: 50%; cursor: grab; touch-action: none; outline-offset: 6px; -webkit-tap-highlight-color: transparent; }
+.is-holding, .is-holding .sun { cursor: grabbing; }
+.sun-label { z-index: 6; pointer-events: none; color: var(--ink); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; translate: -50% 0; opacity: 0; transition: opacity .4s; }
+.sun-label.is-on { opacity: 1; }
+.on-sun .cursor.cursor { background: var(--ink); }
+.on-sun .cursor__label { color: var(--paper); }
+
+/* ---------- Name ---------- */
+.hero__name {
+  position: absolute; z-index: 1; pointer-events: none; top: max(18%, var(--nav-h) + 78px); left: var(--gutter);
+  display: flex; flex-direction: column; margin-left: -.045em;
+  font-size: clamp(92px, min(12.8vw, 25svh), 246px); letter-spacing: -.071em; line-height: .84;
+  cursor: default;
+}
+.hero__name .line { width: max-content; padding: 0 .1em .16em 0; margin: 0 0 -.12em; }
+.line__in { display: block; }
+.hl { position: relative; display: inline-block; margin-left: .1em; color: var(--paper); }
+.hl__bg { position: absolute; z-index: -1; inset: 0 -.1em -.02em -.045em; background: var(--ink); }
+
+/* ---------- Portrait ---------- */
+.hero__portrait-figure { position: absolute; z-index: 2; right: 4.5%; bottom: -7%; width: min(38vw, 88svh, 720px); aspect-ratio: 965 / 1166; pointer-events: none; }
+.hero__portrait-figure img { width: 100%; height: 100%; max-width: none; user-select: none; -webkit-user-select: none; }
+
+/* ---------- Copy and controls ---------- */
+.hero__top { position: relative; z-index: 7; display: flex; justify-content: space-between; gap: 24px; font-size: 15px; line-height: 1.45; pointer-events: none; }
+.hero__top .muted { color: var(--ink); opacity: .74; }
+.hero__time { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hero__role-slot { display: inline-block; min-width: 12ch; white-space: nowrap; }
+.hero__role-slot::after { content: ""; display: inline-block; width: 1px; height: 1em; margin-left: .16em; vertical-align: -.08em; background: currentColor; animation: caret .85s step-end infinite; }
+@keyframes caret { 46%, 100% { opacity: 0; } }
+.hero__bottom { position: relative; z-index: 7; pointer-events: none; }
+.hero__intro, .hero__actions > * { pointer-events: auto; }
+.hero__intro { width: fit-content; max-width: 470px; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.38; letter-spacing: -.02em; color: var(--ink); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero .cta:not(.cta--main) { background: color-mix(in srgb, var(--paper) 62%, transparent); }
+
+.hero__socials { position: absolute; z-index: 7; right: calc(var(--gutter) - 12px); top: calc(var(--nav-h) + 92px); display: grid; gap: 2px; }
+.hero__social-link { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ink); transition: background .3s, color .3s; }
+.hero__social-link:hover, .hero__social-link:focus-visible { background: var(--ink); color: var(--paper); }
+.hero__social-glyph { display: grid; width: 19px; height: 19px; }
+.hero__social-glyph svg { width: 100%; height: 100%; }
+.hero__social-tooltip { position: absolute; right: calc(100% + 8px); top: 50%; padding: 5px 12px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 600; white-space: nowrap; opacity: 0; transform: translate(8px, -50%); transition: opacity .22s, transform .4s var(--ease); pointer-events: none; }
+.hero__social-link:hover .hero__social-tooltip, .hero__social-link:focus-visible .hero__social-tooltip { opacity: 1; transform: translate(0, -50%); }
+
+/* ---------- Short laptop windows ---------- */
+@media (max-height: 700px) and (min-width: 1001px) {
+  .hero__intro { font-size: 17px; }
+  .hero__actions { margin-top: 18px; }
+  .hero__socials { top: calc(var(--nav-h) + 72px); gap: 0; }
+  .hero__social-link { height: 38px; }
+}
+
+/* Upright screens show a slice of the range, so the hills keep their gentle shape */
+@media (max-width: 1000px) and (min-height: 521px) {
+  .air__ridges { left: -60%; width: 300%; height: 38%; }
+}
+
+/* ---------- Tablets ---------- */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .hero__name { top: 15%; font-size: clamp(92px, min(21vw, 19svh), 210px); }
+  .hero__portrait-figure { width: min(60vw, 52svh); bottom: -4%; }
+  .hero__bottom { max-width: 32vw; }
+}
+
+/* ---------- Phones ---------- */
+/* The photo comes first: it takes all the height the name and buttons leave on
+   the first screen. The intro and social links follow underneath. */
+@media (max-width: 700px) {
+  .hero { --sun: 104px; justify-content: flex-start; min-height: 0; padding: calc(var(--nav-h) + 4px) var(--gutter) 22px; }
+  .hero__top { font-size: 14px; }
+  .hero__top p:first-child br, .hero__top p:first-child .muted, .hero__time br { display: none; }
+  .hero__time .muted { margin-left: .4em; }
+  .hero__name { position: relative; top: auto; left: auto; margin: 10px 0 0 -.045em; font-size: clamp(56px, 22.4vw, 150px); }
+  .hero__portrait-figure { position: relative; right: auto; bottom: auto; width: clamp(200px, (100svh - var(--nav-h) - 38.5vw - 92px) * .8276, min(100%, 460px)); margin: -14px auto 0; }
+  .hero__bottom { display: flex; flex-direction: column; margin-top: -8px; }
+  .hero__actions { order: -1; flex-wrap: nowrap; gap: 10px; margin-top: 0; }
+  .hero .cta:not(.cta--main) { background: var(--paper); }
+  .hero__intro { margin-top: 18px; font-size: 17px; }
+  .hero__socials { position: static; order: 5; display: flex; justify-content: space-between; margin: 10px -8px 0; }
+}
+@media (max-width: 700px) {
+  .sun-label { font-size: 13px; }
+  .hero__top p { white-space: nowrap; }
+  .hero__role-slot { min-width: 0; }
+}
+@media (max-width: 700px) and (max-height: 720px) { .hero { --sun: 84px; } }
+@media (max-width: 380px) {
+  .hero__top { gap: 8px; font-size: 13px; }
+  .hero .cta { gap: 8px; padding-left: 14px; font-size: 14px; }
+}
+
+@media (max-width: 340px) { .hero .cta { gap: 4px; padding-left: 12px; font-size: 13px; } }
+
+/* ---------- Phones held sideways ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { --sun: 76px; justify-content: space-between; min-height: max(100svh, 360px); padding: calc(var(--nav-h) + 2px) var(--gutter) 16px; }
+  .hero__top { font-size: 14px; }
+  .hero__top p:first-child br, .hero__top p:first-child .muted { display: none; }
+  .hero__name { position: absolute; top: calc(var(--nav-h) + 28px); left: var(--gutter); margin: 0 0 0 -.045em; font-size: clamp(50px, min(11.5vw, 21svh), 100px); }
+  .hero__portrait-figure { position: absolute; right: 9vw; bottom: -7%; width: min(36vw, 76svh); min-width: 0; margin: 0; }
+  .hero__bottom { max-width: 47vw; }
+  .hero__intro { max-width: none; font-size: 14px; line-height: 1.35; }
+  .hero__actions { margin-top: 10px; }
+  .hero__socials { display: none; }
+  .sun-label { font-size: 13px; }
+}

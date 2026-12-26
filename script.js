@@ -8,188 +8,51 @@
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const hasGsap = Boolean(window.gsap && window.ScrollTrigger);
 
-  $('#year').textContent = new Date().getFullYear();
+  /* ---------- Small facts that keep themselves current ---------- */
+  const now = new Date();
+  $('#year').textContent = now.getFullYear();
+  const birthday = new Date(2008, 4, 7);
+  const hadBirthday = now >= new Date(now.getFullYear(), birthday.getMonth(), birthday.getDate());
+  $('#age').textContent = now.getFullYear() - birthday.getFullYear() - (hadBirthday ? 0 : 1);
 
-  const timeFormatter = new Intl.DateTimeFormat('en-GB', {
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'Asia/Kathmandu',
-  });
+  const timeFormatter = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kathmandu' });
   const timeEl = $('#localTime');
   const updateTime = () => { timeEl.textContent = `${timeFormatter.format(new Date())} NPT`; };
   updateTime();
   window.setInterval(updateTime, 15000);
 
-  const initHeroConstellation = () => {
-    const figure = $('.hero__portrait-figure');
-    if (!figure) return;
-    const portrait = $('img', figure);
-    const links = $$('.hero__social-link', figure);
-    if (!links.length) return;
+  /* ---------- Sections out of view stop their small animations ---------- */
+  const hero = $('.hero');
+  const awayObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => entry.target.classList.toggle('is-away', !entry.isIntersecting));
+  });
+  [hero, ...$$('main > section').filter((section) => $('.live', section))].forEach((section) => awayObserver.observe(section));
 
-    const orbitConfig = {
-      outer: { radiusX: .56, radiusY: .47, centerY: .57, tilt: -7, eccentricity: 1.04 },
-      middle: { radiusX: .48, radiusY: .27, centerY: .60, tilt: 9, eccentricity: .96 },
-    };
-    const states = links.map((link) => ({
-      link,
-      orbit: orbitConfig[link.dataset.orbit] || orbitConfig.outer,
-      phase: Number(link.dataset.phase) || 0,
-      velocity: (Math.PI * 2 / (Number(link.dataset.period) || 34)) * (Number(link.dataset.direction) || 1),
-      hover: false,
-      focus: false,
-      speed: 1,
-      hoverScale: 1,
-    }));
-    let frame = 0;
-    let lastTime = performance.now();
-    let isVisible = true;
-
-    const setActive = (state) => {
-      state.link.classList.toggle('is-active', state.hover || state.focus);
-    };
-
-    states.forEach((state) => {
-      state.link.addEventListener('pointerenter', () => {
-        state.hover = true;
-        setActive(state);
-      });
-      state.link.addEventListener('pointerleave', () => {
-        state.hover = false;
-        setActive(state);
-      });
-      state.link.addEventListener('focus', () => {
-        state.focus = true;
-        setActive(state);
-      });
-      state.link.addEventListener('blur', () => {
-        state.focus = false;
-        setActive(state);
-      });
-    });
-
-    const render = (time, delta, staticFrame = false) => {
-      const width = figure.clientWidth;
-      const height = figure.clientHeight;
-      if (!width || !height) return;
-      const figureRect = figure.getBoundingClientRect();
-      const portraitRect = portrait ? portrait.getBoundingClientRect() : figureRect;
-      const visualLeft = portraitRect.left - figureRect.left;
-      const visualTop = portraitRect.top - figureRect.top;
-      const visualWidth = portraitRect.width;
-      const visualHeight = portraitRect.height;
-      const sunX = visualLeft + visualWidth * .50;
-
-      states.forEach((state) => {
-        const orbit = state.orbit;
-        const targetSpeed = state.hover || state.focus ? .12 : 1;
-        const targetScale = state.hover || state.focus ? 1.16 : 1;
-        state.speed += (targetSpeed - state.speed) * (1 - Math.exp(-delta * 9));
-        state.hoverScale += (targetScale - state.hoverScale) * (1 - Math.exp(-delta * 12));
-
-        if (!staticFrame) {
-          state.phase += delta * state.velocity * state.speed;
-          state.phase %= Math.PI * 2;
-        }
-
-        const angle = state.phase;
-        const cos = Math.cos(angle);
-        const sin = Math.sin(angle);
-        const tilt = orbit.tilt * Math.PI / 180;
-        const compact = width < 650;
-        const radiusX = orbit.radiusX * (compact ? .82 : 1);
-        const radiusY = orbit.radiusY * (compact ? .88 : 1);
-        const localX = cos * width * radiusX;
-        const localY = sin * height * radiusY * orbit.eccentricity;
-        const centerY = visualTop + visualHeight * orbit.centerY;
-        const x = sunX + localX * Math.cos(tilt) - localY * Math.sin(tilt);
-        const y = centerY + localX * Math.sin(tilt) + localY * Math.cos(tilt);
-        const depth = (sin + 1) * .5;
-        const scale = (.82 + depth * .18) * state.hoverScale;
-        const opacity = .54 + depth * .46;
-        state.link.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`;
-        state.link.style.opacity = opacity.toFixed(3);
-        state.link.style.zIndex = depth > .52 ? '4' : '2';
-        state.link.style.filter = `drop-shadow(0 ${5 + depth * 7}px ${8 + depth * 10}px rgba(18,18,18,${.10 + depth * .12}))`;
-      });
-    };
-
-    const tick = (time) => {
-      const delta = Math.min((time - lastTime) / 1000, .05);
-      lastTime = time;
-      render(time, delta);
-      if (isVisible) frame = requestAnimationFrame(tick);
-      else frame = 0;
-    };
-
-    const start = () => {
-      if (frame || reduceMotion) return;
-      lastTime = performance.now();
-      frame = requestAnimationFrame(tick);
-    };
-    const stop = () => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-    };
-
-    if (reduceMotion) {
-      render(0, 0, true);
-    } else {
-      render(0, 0, true);
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          isVisible = entries[0].isIntersecting;
-          if (isVisible) start();
-          else stop();
-        }, { rootMargin: '120px 0px' });
-        observer.observe($('#top'));
-      }
-      start();
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stop();
-        else if (isVisible) start();
-      });
-    }
-  };
-
-  initHeroConstellation();
-
+  /* ---------- Typed role ---------- */
   const roleElement = $('#heroRole');
   const roles = ['Developer', 'Designer', 'Entrepreneur', 'Speaker'];
-  if (roleElement && !reduceMotion) {
-    let roleIndex = 0;
-    let characterIndex = roles[0].length;
-    let deleting = true;
-
-    const animateRole = () => {
-      const role = roles[roleIndex];
-      if (deleting) {
-        characterIndex -= 1;
-        roleElement.textContent = role.slice(0, characterIndex);
-        if (characterIndex === 0) {
-          deleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
-          window.setTimeout(animateRole, 220);
-        } else {
-          window.setTimeout(animateRole, 38);
-        }
-        return;
+  if (!reduceMotion) {
+    let role = 0;
+    let length = roles[0].length;
+    let step = -1;
+    const type = () => {
+      if (hero.classList.contains('is-away')) { window.setTimeout(type, 600); return; }
+      length += step;
+      roleElement.textContent = roles[role].slice(0, length);
+      let delay = step < 0 ? 38 : 72;
+      if (length === 0) {
+        step = 1;
+        role = (role + 1) % roles.length;
+        delay = 220;
+        $('#heroArticle').textContent = /^[AEIOU]/.test(roles[role]) ? 'an' : 'a';
       }
-
-      const nextRole = roles[roleIndex];
-      characterIndex += 1;
-      roleElement.textContent = nextRole.slice(0, characterIndex);
-      if (characterIndex === nextRole.length) {
-        deleting = true;
-        window.setTimeout(animateRole, 1550);
-      } else {
-        window.setTimeout(animateRole, 72);
-      }
+      else if (step > 0 && length === roles[role].length) { step = -1; delay = 1550; }
+      window.setTimeout(type, delay);
     };
-
-    window.setTimeout(animateRole, 1550);
+    window.setTimeout(type, 1550);
   }
 
+  /* ---------- Text splitting ---------- */
   const splitIntoCharacters = (element) => {
     [...element.childNodes].forEach((node) => {
       if (node.nodeType === Node.TEXT_NODE) {
@@ -207,83 +70,326 @@
     });
   };
   $$('[data-split]').forEach(splitIntoCharacters);
-
   $$('[data-split-lines]').forEach((element) => {
     const text = element.textContent.trim();
     element.setAttribute('aria-label', text);
-    element.innerHTML = text
-      .split(/\s+/)
-      .map((word) => `<span class="line" aria-hidden="true"><span class="char">${word}</span></span>`)
-      .join(' ');
+    element.innerHTML = text.split(/\s+/).map((word) => `<span class="line" aria-hidden="true"><span class="char">${word}</span></span>`).join(' ');
   });
-
   $$('[data-words]').forEach((element) => {
-    element.innerHTML = element.textContent.trim()
-      .split(/\s+/)
-      .map((word) => `<span class="word">${word}</span>`)
-      .join(' ');
+    element.innerHTML = element.textContent.trim().split(/\s+/).map((word) => `<span class="word">${word}</span>`).join(' ');
   });
 
+  /* ---------- Menu and in-page links ---------- */
+  const nav = $('#nav');
   const menu = $('#menu');
   const menuButton = $('#menuBtn');
-  const menuLabel = $('.nav__menu-label');
+  const scrollToTarget = (target) => {
+    if (window.__lenis) window.__lenis.scrollTo(target, { duration: 1.4 });
+    else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
   const setMenu = (open) => {
     menu.classList.toggle('is-open', open);
     menu.setAttribute('aria-hidden', String(!open));
     menuButton.setAttribute('aria-expanded', String(open));
-    menuLabel.textContent = open ? 'Close' : 'Menu';
-    if (window.__lenis) open ? window.__lenis.stop() : window.__lenis.start();
+    $('.nav__menu-label').textContent = open ? 'Close' : 'Menu';
+    if (window.__lenis) window.__lenis[open ? 'stop' : 'start']();
+    paintNav();
   };
   menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenu(false);
+    if (event.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); menuButton.focus(); }
   });
-
   $$('[data-scroll]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const target = $(link.getAttribute('href'));
       if (!target) return;
       event.preventDefault();
-      setMenu(false);
-      if (window.__lenis) window.__lenis.scrollTo(target, { duration: 1.4 });
-      else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (menu.classList.contains('is-open')) setMenu(false);
+      scrollToTarget(target);
     });
   });
 
-  const filterButtons = $$('.project-filters [data-filter]');
-  const projectTiles = $$('.project-tile[data-category]');
-  $$('.project-art').forEach((artwork) => {
-    artwork.dataset.cursor = 'Reference';
-    const index = $('strong', artwork);
-    if (index) index.setAttribute('aria-hidden', 'true');
+  /* ---------- One scroll handler, using positions measured ahead of time ---------- */
+  const sectionLinks = $$('.nav__links a[href^="#"]');
+  const steps = $$('.step');
+  const pathSteps = $('#pathSteps');
+  const pathReel = $('#pathReel');
+  let marks = [];
+  let path = { top: 0, height: 1, steps: [] };
+  let viewport = window.innerHeight;
+  let lastY = window.scrollY;
+  let activeStep = -1;
+  let activeSection = null;
+  const measure = () => {
+    const y = window.scrollY;
+    const topOf = (element) => element.getBoundingClientRect().top + y;
+    viewport = window.innerHeight;
+    // The work stage sits inside its section but needs its own navigation colours.
+    marks = $$('main > section, #show.is-live').map((block) => {
+      const stage = block.id === 'show';
+      return { id: stage ? 'work' : block.id, stage, dark: stage || block.classList.contains('dark'), top: topOf(block) };
+    });
+    path = { top: topOf(pathSteps), height: pathSteps.offsetHeight, steps: steps.map(topOf) };
+  };
+  const markAt = (y) => {
+    let found = marks[0];
+    marks.forEach((mark) => { if (mark.top <= y) found = mark; });
+    return found;
+  };
+  function paintNav() {
+    const y = window.scrollY;
+    const open = menu.classList.contains('is-open');
+    const under = markAt(y + 38);
+    nav.classList.toggle('dark', open || under.dark);
+    nav.classList.toggle('is-clear', Boolean(under.stage));
+    nav.classList.toggle('is-scrolled', y > 40 && !open);
+    if (Math.abs(y - lastY) > 4) {
+      nav.classList.toggle('is-hidden', y > lastY && y > 240 && !open);
+      lastY = y;
+    }
+    const here = markAt(y + viewport * .45).id;
+    if (here !== activeSection) {
+      activeSection = here;
+      sectionLinks.forEach((link) => link.classList.toggle('is-here', link.hash === `#${here}`));
+    }
+  }
+  // The journey counter follows the step being read.
+  const paintPath = () => {
+    const line = window.scrollY + viewport * .55;
+    if (activeStep >= 0 && (line < path.top - viewport || line > path.top + path.height + viewport)) return;
+    pathSteps.style.setProperty('--drawn', Math.min(1, Math.max(0, (line - path.top) / path.height)).toFixed(3));
+    let active = 0;
+    path.steps.forEach((top, index) => { if (top < line) active = index; });
+    if (active === activeStep) return;
+    activeStep = active;
+    steps.forEach((step, index) => step.classList.toggle('is-active', index === active));
+    pathReel.style.transform = `translateY(${-active * 25}%)`;
+  };
+  let scrollFrame = 0;
+  const paintScroll = () => { scrollFrame = 0; paintNav(); paintPath(); };
+  window.addEventListener('scroll', () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(paintScroll); }, { passive: true });
+  new ResizeObserver(() => { measure(); paintScroll(); }).observe(document.body);
+  window.addEventListener('resize', measure);
+  pathSteps.classList.add('has-active');
+  measure();
+  paintScroll();
+
+  /* ---------- Services: build a brief that fills in the form ---------- */
+  const picked = new Set();
+  const tray = $('#tray');
+  const subject = $('#contactSubject');
+  let suggested = '';
+  function suggestSubject(text) {
+    // Never overwrite something the visitor typed.
+    if (subject.value && subject.value !== suggested) return;
+    suggested = text;
+    subject.value = text;
+  }
+  let contactVisible = false;
+  window.CRSite = { suggestSubject, scrollToTarget };
+  const paintTray = () => tray.classList.toggle('is-open', picked.size > 0 && !contactVisible);
+  new IntersectionObserver(([entry]) => { contactVisible = entry.isIntersecting; paintTray(); }).observe($('#contact'));
+
+  const cards = $$('.service-card');
+  const paintBrief = () => {
+    cards.forEach((card) => {
+      const on = picked.has(card.dataset.service);
+      card.classList.toggle('is-picked', on);
+      const button = $('button', card);
+      button.setAttribute('aria-pressed', String(on));
+      button.lastChild.textContent = on ? 'In your brief' : 'Add to brief';
+    });
+    const names = [...picked];
+    $('#trayText').textContent = names.length === 1 ? names[0] : `${names.length} services picked`;
+    $('#briefField').hidden = !names.length;
+    $('#briefInput').value = names.join(', ');
+    $('#briefChips').replaceChildren(...names.map((name) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.textContent = name;
+      chip.setAttribute('aria-label', `Remove ${name} from the brief`);
+      chip.addEventListener('click', () => { picked.delete(name); paintBrief(); });
+      return chip;
+    }));
+    suggestSubject(names.join(' + '));
+    paintTray();
+  };
+  cards.forEach((card) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', `${card.dataset.service}: add to brief`);
+    button.append(document.createElement('i'), document.createElement('span'));
+    card.append(button);
+    button.addEventListener('click', (event) => {
+      const rect = card.getBoundingClientRect();
+      if (event.clientX) {
+        card.style.setProperty('--x', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--y', `${event.clientY - rect.top}px`);
+      }
+      const name = card.dataset.service;
+      if (!picked.delete(name)) picked.add(name);
+      paintBrief();
+    });
   });
-  filterButtons.forEach((button) => {
+  paintBrief();
+
+  /* ---------- Kind words: a deck to flick through ---------- */
+  const deck = $('#deck');
+  const quotes = $$('.testimonial-card', deck);
+  let order = [...quotes];
+  const deckButtons = quotes.map((quote) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = $('strong', quote).textContent;
     button.addEventListener('click', () => {
-      const category = button.dataset.filter;
-      filterButtons.forEach((filter) => {
-        const active = filter === button;
-        filter.classList.toggle('is-active', active);
-        filter.setAttribute('aria-pressed', String(active));
-      });
-      projectTiles.forEach((tile) => {
-        const visible = category === 'All' || tile.dataset.category === category;
-        tile.hidden = !visible;
-        if (visible && !reduceMotion) {
-          tile.classList.remove('project-reveal');
-          void tile.offsetWidth;
-          tile.classList.add('project-reveal');
-        }
-      });
-      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      if (quote === order[0]) return;
+      const index = order.indexOf(quote);
+      throwCards(index, -1);
+    });
+    $('#deckNav').append(button);
+    return button;
+  });
+  const paintDeck = () => {
+    order.forEach((quote, depth) => {
+      quote.style.setProperty('--d', depth);
+      quote.dataset.depth = depth;
+      quote.setAttribute('aria-hidden', String(depth !== 0));
+    });
+    deckButtons.forEach((button, index) => button.setAttribute('aria-current', String(quotes[index] === order[0])));
+  };
+  let throwing = false;
+  function throwCards(count, direction) {
+    if (throwing) return;
+    throwing = true;
+    const leaving = order.slice(0, count);
+    leaving.forEach((quote, index) => {
+      window.setTimeout(() => { quote.style.transform = `translate(${direction * 125}%, -6%) rotate(${direction * 16}deg)`; }, index * 70);
+    });
+    window.setTimeout(() => {
+      order = [...order.slice(count), ...leaving];
+      paintDeck();
+      leaving.forEach((quote) => { quote.style.transform = ''; });
+      throwing = false;
+    }, reduceMotion ? 0 : 260 + count * 70);
+  }
+  deck.classList.add('is-ready');
+  paintDeck();
+  quotes.forEach((quote) => {
+    let startX = 0;
+    let offset = 0;
+    let held = false;
+    quote.addEventListener('pointerdown', (event) => {
+      if (quote !== order[0] || throwing || event.button) return;
+      held = true;
+      startX = event.clientX;
+      offset = 0;
+      quote.setPointerCapture(event.pointerId);
+      quote.classList.add('is-held');
+    });
+    quote.addEventListener('pointermove', (event) => {
+      if (!held) return;
+      offset = event.clientX - startX;
+      quote.style.transform = `translate(${offset}px, ${Math.abs(offset) * -.04}px) rotate(${offset * .03}deg)`;
+    });
+    const release = () => {
+      if (!held) return;
+      held = false;
+      quote.classList.remove('is-held');
+      if (Math.abs(offset) > 90) throwCards(1, Math.sign(offset));
+      else quote.style.transform = '';
+    };
+    quote.addEventListener('pointerup', release);
+    quote.addEventListener('pointercancel', release);
+  });
+
+  /* ---------- Copy email ---------- */
+  const toast = $('#toast');
+  let toastTimer = 0;
+  const notify = (message) => {
+    toast.textContent = message;
+    toast.classList.add('is-open');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('is-open'), 2200);
+  };
+  $$('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        notify('Email address copied');
+      } catch (error) {
+        notify(button.dataset.copy);
+      }
     });
   });
 
+  /* ---------- Marquee: drifts, follows the scroll, can be thrown ---------- */
+  const marquee = $('.marquee');
+  const track = $('#marquee');
+  if (!reduceMotion) {
+    let x = 0;
+    let speed = -1;
+    let direction = -1;
+    let dragX = null;
+    let previousY = window.scrollY;
+    let visible = false;
+    let half = track.scrollWidth / 2;
+    window.addEventListener('resize', () => { half = track.scrollWidth / 2; });
+    window.addEventListener('scroll', () => {
+      const delta = window.scrollY - previousY;
+      previousY = window.scrollY;
+      if (!visible || !delta) return;
+      direction = delta > 0 ? -1 : 1;
+      speed = Math.max(-22, Math.min(22, speed - delta * .12));
+    }, { passive: true });
+    marquee.addEventListener('pointerdown', (event) => {
+      dragX = event.clientX;
+      marquee.setPointerCapture(event.pointerId);
+      marquee.classList.add('is-dragging');
+    });
+    marquee.addEventListener('pointermove', (event) => {
+      if (dragX === null) return;
+      speed = event.clientX - dragX;
+      x += speed;
+      dragX = event.clientX;
+    });
+    const letGo = () => {
+      if (dragX === null) return;
+      dragX = null;
+      marquee.classList.remove('is-dragging');
+      direction = speed > 0 ? 1 : -1;
+    };
+    marquee.addEventListener('pointerup', letGo);
+    marquee.addEventListener('pointercancel', letGo);
+    const drift = () => {
+      if (dragX === null) {
+        speed += (direction * 1.1 - speed) * .045;
+        x += speed;
+      }
+      if (half) x = ((x % half) - half) % half;
+      track.style.transform = `translate3d(${x}px, 0, 0)`;
+      if (visible) requestAnimationFrame(drift);
+    };
+    new IntersectionObserver(([entry]) => {
+      const was = visible;
+      visible = entry.isIntersecting;
+      half = track.scrollWidth / 2;
+      if (visible && !was) requestAnimationFrame(drift);
+    }).observe(marquee);
+  }
+
+  /* ---------- Everything below needs GSAP and permission to move ---------- */
   const loader = $('#loader');
-  const fxCanvas = $('#fx');
-  if (window.CRIntro) window.CRIntro.bindHeroPortrait();
+  const arriveAtHash = () => {
+    const target = window.location.hash.length > 1 && document.getElementById(window.location.hash.slice(1));
+    if (!target) return;
+    if (window.__lenis) window.__lenis.resize(); // the work stage makes the page taller after start-up
+    if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true, force: true });
+    else target.scrollIntoView();
+  };
   if (!hasGsap || reduceMotion) {
     loader.remove();
-    fxCanvas.remove();
+    document.documentElement.classList.add('intro-complete');
+    arriveAtHash();
     return;
   }
 
@@ -293,72 +399,27 @@
 
   let lenis = null;
   if (window.Lenis) {
-    lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
+    lenis = new Lenis({ lerp: 0.14, wheelMultiplier: 1 });
     window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
   }
 
-  const nav = $('#nav');
-  let lastY = 0;
-  const updateNav = (y) => {
-    const scrollingDown = y > lastY && y > 240;
-    nav.classList.toggle('is-hidden', scrollingDown && !menu.classList.contains('is-open'));
-    lastY = y;
-  };
-  if (lenis) lenis.on('scroll', ({ scroll }) => updateNav(scroll));
-  else window.addEventListener('scroll', () => updateNav(window.scrollY), { passive: true });
-
-  const heroChars = $$('.hero__name .char');
-  const heroFades = $$('.hero__top > *, .hero .fade-up');
-  const heroPortrait = $('.hero__portrait-figure');
-  gsap.set(heroChars, { yPercent: 115 });
-  gsap.set(heroFades, { opacity: 0, y: 24 });
-  gsap.set(heroPortrait, {
-    autoAlpha: 0,
-    y: 48,
-    scale: 0.94,
-    filter: 'blur(14px)',
-    transformOrigin: '50% 100%',
-  });
-  const highlight = $('#heroHl');
-  const highlightBg = $('.hl__bg', highlight);
-  const highlightChars = $$('.char', highlight);
-  gsap.set(highlightBg, { scaleX: 0, transformOrigin: '0% 50%' });
-  gsap.set(highlightChars, { color: '#121212' });
-
+  // The sun rises, then the portrait and the name. After that the name stays still.
+  const heroLines = $$('.hero__name .line__in');
+  const heroFades = $$('.hero__top > *, .hero .fade-up, .hero__social-link');
+  const figure = $('.hero__portrait-figure');
+  gsap.set(heroLines, { yPercent: 118 });
+  gsap.set(heroFades, { opacity: 0, y: 20 });
+  gsap.set(figure, { autoAlpha: 0, y: 70 });
   const intro = gsap.timeline({ paused: true })
-    .to(heroChars, { yPercent: 0, duration: 1.5, ease: 'expo.out', stagger: 0.04 })
-    .to(heroFades, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08 }, '-=1.2')
-    .to(heroPortrait, {
-      autoAlpha: 1,
-      y: 0,
-      scale: 1,
-      filter: 'blur(0px)',
-      duration: 1.55,
-      ease: 'expo.out',
-    }, 0.2)
-    .to(highlightBg, { scaleX: 1, duration: 0.9, ease: 'expo.inOut' }, 0.95)
-    .to(highlightChars, { color: '#f2f0eb', duration: 0.25, ease: 'none', stagger: 0.09 }, 1.15);
-
+    .add(() => { if (window.CRSky) window.CRSky.rise(); }, 0)
+    .to(figure, { autoAlpha: 1, y: 0, duration: 1.3, ease: 'expo.out', clearProps: 'transform' }, 0)
+    .to(heroLines, { yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: { each: 0.12, from: 'start' }, clearProps: 'transform' }, 0.25)
+    .to(heroFades, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.05, clearProps: 'transform' }, 0.6);
   const isCrawler = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview/i.test(navigator.userAgent);
-
-  let highlightBusy = false;
-  highlight.addEventListener('mouseenter', () => {
-    if (highlightBusy || intro.isActive()) return;
-    highlightBusy = true;
-    gsap.timeline({ onComplete: () => { highlightBusy = false; } })
-      .to(highlightBg, { scaleX: 0, transformOrigin: '100% 50%', duration: 0.5, ease: 'expo.in' })
-      .to(highlightChars, { color: '#121212', duration: 0.2, stagger: 0.05 }, 0.15)
-      .set(highlightBg, { transformOrigin: '0% 50%' })
-      .to(highlightBg, { scaleX: 1, duration: 0.7, ease: 'expo.out' })
-      .to(highlightChars, { color: '#f2f0eb', duration: 0.2, stagger: 0.06 }, '<0.05');
-  });
-
-  const shouldPlayIntro = window.__playIntro === true;
-
-  if (shouldPlayIntro && !isCrawler && window.CRIntro) {
+  if (window.__playIntro === true && !isCrawler && window.CRIntro) {
     if (lenis) lenis.stop();
     window.CRIntro.run({
       onReveal: () => {
@@ -370,97 +431,42 @@
     });
   } else {
     loader.remove();
-    fxCanvas.remove();
+    document.documentElement.classList.add('intro-complete');
     intro.play();
   }
 
-  gsap.to('.hero__name', {
-    yPercent: -18,
-    ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-  });
-
   $$('[data-words]').forEach((element) => {
-    gsap.fromTo($$('.word', element), { opacity: 0.16 }, {
-      opacity: 1,
-      ease: 'none',
-      stagger: 0.04,
-      scrollTrigger: { trigger: element, start: 'top 78%', end: 'bottom 50%', scrub: 0.6 },
+    // Words light up as they are read; only the ones that change are touched.
+    const words = $$('.word', element);
+    let lit = 0;
+    element.classList.add('is-reading');
+    ScrollTrigger.create({
+      trigger: element, start: 'top 78%', end: 'bottom 55%',
+      onUpdate: ({ progress }) => {
+        const goal = Math.round(progress * words.length);
+        while (lit < goal) words[lit++].classList.add('is-lit');
+        while (lit > goal) words[--lit].classList.remove('is-lit');
+      },
     });
   });
 
   $$('[data-count]').forEach((element) => {
-    const target = Number(element.dataset.count);
     const counter = { value: 0 };
     element.textContent = '0';
     ScrollTrigger.create({
-      trigger: element,
-      start: 'top 90%',
-      once: true,
+      trigger: element, start: 'top 90%', once: true,
       onEnter: () => gsap.to(counter, {
-        value: target,
-        duration: 1.8,
-        ease: 'expo.out',
+        value: Number(element.dataset.count), duration: 1.8, ease: 'expo.out',
         onUpdate: () => { element.textContent = Math.round(counter.value); },
       }),
     });
   });
 
   $$('[data-split-lines]').forEach((element) => {
-    gsap.from($$('.char', element), {
-      yPercent: 110,
-      duration: 1.4,
-      ease: 'expo.out',
-      stagger: 0.06,
-      scrollTrigger: { trigger: element, start: 'top 88%' },
-    });
+    gsap.from($$('.char', element), { yPercent: 118, duration: 1.3, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: element, start: 'top 90%' } });
   });
-
   $$('.contact__big .line').forEach((line, index) => {
-    gsap.from($$('.char', line), {
-      yPercent: 115,
-      duration: 1.4,
-      ease: 'expo.out',
-      stagger: 0.025,
-      delay: index * 0.1,
-      scrollTrigger: { trigger: '.contact__big', start: 'top 85%' },
-    });
-  });
-
-  $$('.fade-up').filter((element) => !element.closest('.hero')).forEach((element) => {
-    gsap.from(element, {
-      y: 36,
-      opacity: 0,
-      duration: 1.3,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: element, start: 'top 90%' },
-    });
-  });
-
-  const marquee = gsap.to('#marquee', {
-    xPercent: -50,
-    duration: 28,
-    ease: 'none',
-    repeat: -1,
-  });
-  if (lenis) {
-    lenis.on('scroll', ({ velocity }) => {
-      gsap.to(marquee, {
-        timeScale: 1 + Math.min(Math.abs(velocity) / 6, 5),
-        duration: 0.3,
-        overwrite: true,
-      });
-      gsap.to(marquee, { timeScale: 1, duration: 1.2, delay: 0.3 });
-    });
-  }
-
-  $$('.row').forEach((row) => {
-    const rule = document.createElement('span');
-    rule.className = 'row__line';
-    row.prepend(rule);
-    const timeline = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 90%' } });
-    timeline.from(rule, { scaleX: 0, duration: 1.4, ease: 'expo.out' })
-      .from($$('.row__n, h3, p', row), { y: 24, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06 }, 0.1);
+    gsap.from($$('.char', line), { yPercent: 118, duration: 1.4, ease: 'expo.out', stagger: 0.025, delay: index * 0.1, scrollTrigger: { trigger: '.contact__big', start: 'top 85%' } });
   });
 
   if (finePointer) {
@@ -472,16 +478,15 @@
         xTo((event.clientX - rect.left - rect.width / 2) * 0.35);
         yTo((event.clientY - rect.top - rect.height / 2) * 0.35);
       });
-      element.addEventListener('mouseleave', () => {
-        gsap.to(element, { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, 0.4)' });
-      });
+      element.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
     });
 
     const cursor = $('#cursor');
     const cursorLabel = $('#cursorLabel');
+    cursor.classList.add('is-hidden'); // until the mouse has actually moved
     const xTo = gsap.quickTo(cursor, 'x', { duration: 0.45, ease: 'power3.out' });
     const yTo = gsap.quickTo(cursor, 'y', { duration: 0.45, ease: 'power3.out' });
-    window.addEventListener('mousemove', (event) => {
+    window.addEventListener('pointermove', (event) => { // mouse events pause while the sun is held
       xTo(event.clientX);
       yTo(event.clientY);
       cursor.classList.remove('is-hidden');
@@ -489,14 +494,11 @@
     document.addEventListener('mouseleave', () => cursor.classList.add('is-hidden'));
     document.addEventListener('mouseover', (event) => {
       const target = event.target.closest('[data-cursor]');
-      if (target) {
-        cursorLabel.textContent = target.dataset.cursor;
-        cursor.classList.add('is-label');
-      } else {
-        cursor.classList.remove('is-label');
-      }
+      if (target) cursorLabel.textContent = target.dataset.cursor;
+      cursor.classList.toggle('is-label', Boolean(target));
     });
   }
 
-  window.addEventListener('load', () => ScrollTrigger.refresh());
+  arriveAtHash();
+  window.addEventListener('load', () => { ScrollTrigger.refresh(); arriveAtHash(); }, { once: true });
 })();

@@ -57,9 +57,10 @@ Supporting pages use `../styles.css` because they live in subdirectories. The ho
 1. The browser loads the HTML document.
 2. Shared CSS establishes layout, colors, typography, and responsive rules.
 3. Optional GSAP, ScrollTrigger, and Lenis scripts load from CDNs.
-4. `script.js` initializes navigation, filtering, scroll effects, counters, and motion.
+4. `script.js` initializes navigation, scroll effects, counters, and motion.
 5. `intro.js` renders the optional portrait transition.
-6. `cursor-trail.js` adds the pointer trail only for fine-pointer, non-reduced-motion devices.
-7. The contact form submits to FormSubmit outside the repository.
+6. `theme.js` handles day and night, and `workbench.js` builds the skill demos, `hero.js` runs the sky in the hero (styles in `hero.css`), and `showcase.js` runs the project stage.
+7. `cursor-trail.js` adds the pointer trail only for fine-pointer, non-reduced-motion devices.
+8. The contact form submits to FormSubmit outside the repository.
 
 If GSAP or Lenis is unavailable, the page removes the enhanced loader behavior and remains readable.

@@ -1,6 +1,6 @@
 # SEO infrastructure
 
-Last updated: 17 December 2026
+Last updated: 26 December 2026
 
 ## Implemented metadata
 
@@ -8,7 +8,7 @@ The homepage and supporting pages contain canonical URLs, descriptions, robots d
 
 ```html
 <link rel="canonical" href="https://krishnabhattarai.name.np/">
-<meta name="description" content="Discover the official website of Sovereign Krishna...">
+<meta name="description" content="Official website of Krishna Bhattarai (Sovereign Krishna)...">
 <meta name="robots" content="index, follow, max-image-preview:large">
 ```
 

@@ -1,235 +1,113 @@
 /*
-  Cursor trail: coloured ribbons follow the mouse and shed little circles,
-  squares and triangles. When the mouse rests, the ribbons keep crackling
-  around the pointer like small lightning bolts. Steps aside while the mouse
-  button is held and while the pointer is over highlighted text.
-  Plain-JS port of the SVGFollower React component.
-  Mouse/trackpad only; skipped on touch screens and with reduced motion.
+  Cursor trail: ember ribbons that follow the mouse and shed a few sparks.
+  Drawn on one canvas that only repaints the area it touched, and sleeps
+  completely while the mouse is still.
+  Mouse and trackpad only; skipped on touch screens and with reduced motion.
 */
 (() => {
-  const COLORS = ['#ff6b6b', '#fff200', '#45b7d1', '#96ceb4', '#ffeaa7'];
-  const REMOVE_DELAY = 300; // ms a point lives before the tail starts eating it
-  const SIZE = 0.65; // overall scale of the ribbons, shapes and how far they fly (1 = original)
-  const MAX_SPEED = 9; // caps how wide a fast flick can make the trail
-  const IDLE_AFTER = 80; // ms without movement before the crackle starts
-  const IDLE_EVERY = 30; // ms between crackle points (lower = busier)
-  const IDLE_RADIUS = 7; // px the crackle reaches around the pointer
-  const IDLE_DRIFT = 0.35; // how far resting sparks spread out (1 = same as when moving)
-  const SVG_NS = 'http://www.w3.org/2000/svg';
-
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const stage = document.createElementNS(SVG_NS, 'svg');
-  stage.setAttribute('class', 'trail');
-  stage.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(stage);
+  const COLORS = ['#e2401c', '#ff8a5c', '#ffc08a'];
+  const LIFE = 260; // ms before the tail is gone
+  const SPARK_LIFE = 480;
+  const QUIET = '.sun, .bench, .deck, .contact-form, .show, .nav, dialog';
 
-  const randomDrift = () => (Math.random() - 0.5) * 3 * SIZE;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'trail';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+  resize();
+  window.addEventListener('resize', resize);
 
-  class Follower {
-    constructor(color) {
-      this.color = color;
-      this.points = [];
-      this.spark = Math.random() * Math.PI * 2; // heading of this ribbon's idle crackle
-      this.line = document.createElementNS(SVG_NS, 'path');
-      this.line.style.fill = color;
-      this.line.style.stroke = color;
-      this.line.style.strokeWidth = '1';
-      stage.appendChild(this.line);
-    }
-
-    add(position, shapeChance = 0.3, driftScale = 1) {
-      const direction = { x: 0, y: 0 };
-      if (this.points[0]) {
-        direction.x = (position.x - this.points[0].position.x) * 0.25;
-        direction.y = (position.y - this.points[0].position.y) * 0.25;
-        const speed = Math.hypot(direction.x, direction.y);
-        if (speed > MAX_SPEED) {
-          direction.x *= MAX_SPEED / speed;
-          direction.y *= MAX_SPEED / speed;
-        }
-      }
-      const point = {
-        position,
-        time: Date.now(),
-        drift: {
-          x: (randomDrift() + (direction.x / 2) * SIZE) * driftScale,
-          y: (randomDrift() + (direction.y / 2) * SIZE) * driftScale,
-        },
-        age: 0,
-        direction,
-      };
-
-      const chance = Math.random();
-      if (chance < shapeChance / 3) this.makeCircle(point);
-      else if (chance < (shapeChance / 3) * 2) this.makeSquare(point);
-      else if (chance < shapeChance) this.makeTriangle(point);
-
-      this.points.unshift(point);
-    }
-
-    // Walks the points out and back to build a ribbon whose width follows the speed.
-    createLine() {
-      const pts = this.points;
-      if (!pts.length) return '';
-      const path = ['M'];
-      let forward = true;
-      let i = 0;
-      while (i >= 0) {
-        const p = pts[i];
-        const offsetX = p.direction.x * ((i - pts.length) / pts.length) * 0.6 * SIZE;
-        const offsetY = p.direction.y * ((i - pts.length) / pts.length) * 0.6 * SIZE;
-        const x = p.position.x + (forward ? offsetY : -offsetY);
-        const y = p.position.y + (forward ? offsetX : -offsetX);
-        p.age += 0.2;
-        path.push(x + p.drift.x * p.age, y + p.drift.y * p.age);
-        i += forward ? 1 : -1;
-        if (i === pts.length) {
-          i--;
-          forward = false;
-        }
-      }
-      return path.join(' ');
-    }
-
-    trim() {
-      // Drop every point past its lifetime so the tail stays short at any mouse speed.
-      const cutoff = Date.now() - REMOVE_DELAY;
-      while (this.points.length && this.points[this.points.length - 1].time < cutoff) this.points.pop();
-      this.line.setAttribute('d', this.createLine());
-    }
-
-    makeCircle(point) {
-      const circle = document.createElementNS(SVG_NS, 'circle');
-      circle.setAttribute('r', String((Math.abs(point.direction.x) + Math.abs(point.direction.y)) * SIZE));
-      circle.setAttribute('cx', '0');
-      circle.setAttribute('cy', '0');
-      this.launch(circle, point);
-    }
-
-    makeSquare(point) {
-      const size = (Math.abs(point.direction.x) + Math.abs(point.direction.y)) * 1.5 * SIZE;
-      const square = document.createElementNS(SVG_NS, 'rect');
-      square.setAttribute('width', String(size));
-      square.setAttribute('height', String(size));
-      this.launch(square, point);
-    }
-
-    makeTriangle(point) {
-      const size = (Math.abs(point.direction.x) + Math.abs(point.direction.y)) * 1.5 * SIZE;
-      const triangle = document.createElementNS(SVG_NS, 'polygon');
-      triangle.setAttribute('points', `0,0 ${size},${size / 2} 0,${size}`);
-      this.launch(triangle, point);
-    }
-
-    // Fling a shape off the trail, shrinking and spinning it away.
-    launch(shape, point) {
-      shape.style.fill = this.color;
-      shape.style.transform = `translate(${point.position.x}px, ${point.position.y}px)`;
-      shape.style.transition = 'transform 0.5s ease-out';
-      stage.appendChild(shape);
-      const toX = point.position.x + (point.direction.x * Math.random() * 20 + point.drift.x * Math.random() * 10) * SIZE;
-      const toY = point.position.y + (point.direction.y * Math.random() * 20 + point.drift.y * Math.random() * 10) * SIZE;
-      setTimeout(() => {
-        shape.style.transform = `translate(${toX}px, ${toY}px) scale(0) rotate(${Math.random() * 360}deg)`;
-        setTimeout(() => shape.remove(), 500);
-      }, 10);
-    }
-  }
-
-  const followers = COLORS.map((color) => new Follower(color));
-  const mouse = { x: 0, y: 0, inside: false, lastMove: 0, down: false };
-  let lastIdle = 0;
-
-  // Get out of the way while the mouse button is held, over highlighted text,
-  // or over the hero portrait (where the bat blast provides the hover effect).
-  let hidden = false;
-  const SELECTION_PAD = 12; // px around highlighted text that still counts as "over" it
-  const overHeroPortrait = () => Boolean(
-    document.elementFromPoint(mouse.x, mouse.y)?.closest('.hero__portrait-figure'),
-  );
-  const overSelection = () => {
-    const sel = document.getSelection();
-    if (!sel || sel.isCollapsed || !sel.rangeCount || !sel.toString().trim()) return false;
-    for (let i = 0; i < sel.rangeCount; i++) {
-      for (const r of sel.getRangeAt(i).getClientRects()) {
-        if (mouse.x >= r.left - SELECTION_PAD && mouse.x <= r.right + SELECTION_PAD &&
-            mouse.y >= r.top - SELECTION_PAD && mouse.y <= r.bottom + SELECTION_PAD) return true;
-      }
-    }
-    return false;
-  };
-  const updateHidden = () => {
-    const next = mouse.down || overSelection() || overHeroPortrait();
-    if (next === hidden) return;
-    hidden = next;
-    stage.classList.toggle('is-off', hidden);
-    if (hidden) followers.forEach((f) => { f.points.length = 0; });
-  };
-  // The button was let go somewhere we didn't hear about (outside the window,
-  // at the end of an image/link drag, while switching apps): show the trail again.
-  const release = () => {
-    if (!mouse.down) return;
-    mouse.down = false;
-    updateHidden();
-  };
-
-  // Mouse at rest: each ribbon jitters around the pointer in sharp zig-zags.
-  const crackle = (now) => {
-    if (hidden || !mouse.inside || now - mouse.lastMove < IDLE_AFTER || now - lastIdle < IDLE_EVERY) return;
-    lastIdle = now;
-    followers.forEach((f) => {
-      f.spark += (Math.random() - 0.5) * 2.6;
-      const r = IDLE_RADIUS * (0.35 + Math.random() * 0.65);
-      f.add({ x: mouse.x + Math.cos(f.spark) * r, y: mouse.y + Math.sin(f.spark) * r }, 0.04, IDLE_DRIFT);
-    });
-  };
-
-  // Runs while there is a trail to draw or the pointer is on the page.
+  let points = [];
+  let sparks = [];
   let raf = 0;
-  const tick = (now) => {
-    crackle(now);
-    let alive = false;
-    followers.forEach((f) => {
-      f.trim();
-      if (f.points.length) alive = true;
-    });
-    raf = alive || mouse.inside ? requestAnimationFrame(tick) : 0;
+  let last = 0;
+  let dirty = null;
+
+  const touch = (box, x, y, pad) => {
+    box[0] = Math.min(box[0], x - pad);
+    box[1] = Math.min(box[1], y - pad);
+    box[2] = Math.max(box[2], x + pad);
+    box[3] = Math.max(box[3], y + pad);
   };
 
-  window.addEventListener('mousemove', (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-    mouse.inside = true;
-    mouse.lastMove = performance.now();
-    // Every move reports which buttons are pressed: if none are, any "held" state is stale.
-    if (mouse.down && (e.buttons & 1) === 0) mouse.down = false;
-    updateHidden();
-    if (!hidden) followers.forEach((f) => f.add({ x: e.clientX, y: e.clientY }));
-    if (!raf) raf = requestAnimationFrame(tick);
+  const frame = (now) => {
+    const dt = Math.min(Math.max(now - last, 0) / 1000, 0.05);
+    last = now;
+    if (dirty) ctx.clearRect(dirty[0], dirty[1], dirty[2] - dirty[0], dirty[3] - dirty[1]);
+    points = points.filter((point) => now - point.time < LIFE);
+    sparks = sparks.filter((spark) => now - spark.time < SPARK_LIFE);
+    const box = [Infinity, Infinity, -Infinity, -Infinity];
+
+    if (points.length > 2) {
+      COLORS.forEach((color, ribbon) => {
+        const left = [];
+        const right = [];
+        points.forEach((point, index) => {
+          const next = points[Math.min(index + 1, points.length - 1)];
+          const previous = points[Math.max(index - 1, 0)];
+          const dx = next.x - previous.x;
+          const dy = next.y - previous.y;
+          const length = Math.hypot(dx, dy) || 1;
+          const age = Math.max(0, now - point.time) / LIFE;
+          const width = (1 - age) * Math.min(4.5, 1 + point.speed * 0.09);
+          // Ribbons spread apart as they get older.
+          const drift = (ribbon - 1) * age * 13;
+          const x = point.x - (dy / length) * drift;
+          const y = point.y + (dx / length) * drift;
+          left.push([x - (dy / length) * width, y + (dx / length) * width]);
+          right.push([x + (dy / length) * width, y - (dx / length) * width]);
+          touch(box, x, y, 8);
+        });
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        left.forEach(([x, y], index) => (index ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+        right.reverse().forEach(([x, y]) => ctx.lineTo(x, y));
+        ctx.fill();
+      });
+    }
+
+    sparks.forEach((spark) => {
+      spark.x += spark.vx * dt;
+      spark.y += spark.vy * dt;
+      const half = Math.max(0, spark.size * (1 - (now - spark.time) / SPARK_LIFE)) / 2;
+      ctx.fillStyle = spark.color;
+      ctx.beginPath();
+      if (spark.shape === 0) ctx.arc(spark.x, spark.y, half, 0, 7);
+      else if (spark.shape === 1) ctx.rect(spark.x - half, spark.y - half, half * 2, half * 2);
+      else { ctx.moveTo(spark.x, spark.y - half); ctx.lineTo(spark.x + half, spark.y + half); ctx.lineTo(spark.x - half, spark.y + half); }
+      ctx.fill();
+      touch(box, spark.x, spark.y, 14);
+    });
+
+    dirty = box[0] === Infinity ? null : box;
+    raf = points.length || sparks.length ? requestAnimationFrame(frame) : 0;
+  };
+
+  window.addEventListener('pointermove', (event) => {
+    if (event.buttons || event.pointerType === 'touch' || (event.target.closest && event.target.closest(QUIET))) return;
+    const now = performance.now();
+    const previous = points[points.length - 1];
+    const dx = previous ? event.clientX - previous.x : 0;
+    const dy = previous ? event.clientY - previous.y : 0;
+    const speed = Math.hypot(dx, dy);
+    points.push({ x: event.clientX, y: event.clientY, speed, time: now });
+    if (speed > 6 && sparks.length < 24 && Math.random() < 0.35) {
+      sparks.push({
+        x: event.clientX,
+        y: event.clientY,
+        vx: dx * 5 + (Math.random() - 0.5) * 90,
+        vy: dy * 5 + (Math.random() - 0.5) * 90,
+        size: 5 + Math.random() * 7,
+        shape: Math.floor(Math.random() * 3),
+        color: COLORS[Math.floor(Math.random() * 3)],
+        time: now,
+      });
+    }
+    if (!raf) { last = now; raf = requestAnimationFrame(frame); }
   }, { passive: true });
-
-  window.addEventListener('mousedown', (e) => {
-    if (e.button !== 0) return;
-    mouse.down = true;
-    updateHidden();
-  });
-  window.addEventListener('mouseup', release);
-  window.addEventListener('dragend', release);
-  window.addEventListener('drop', release);
-  window.addEventListener('pointercancel', release);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
-  document.addEventListener('selectionchange', updateHidden);
-  // Highlighted text moves under a still pointer when the page scrolls.
-  window.addEventListener('scroll', updateHidden, { passive: true });
-
-  // Pointer left the window: let the trail fade out and stop.
-  document.addEventListener('mouseout', (e) => {
-    if (!e.relatedTarget) mouse.inside = false;
-  });
-  window.addEventListener('blur', () => {
-    mouse.inside = false;
-    release();
-  });
 })();

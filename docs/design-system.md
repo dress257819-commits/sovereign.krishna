@@ -17,13 +17,17 @@ The primary tokens are declared at the top of `styles.css`:
   --card: #fbfaf7;
   --ink: #121212;
   --ink-2: #3d3b38;
-  --muted: #84807a;
+  --muted: #6d6963;
   --accent: #e2401c;
   --dark: #111110;
   --font: "Schibsted Grotesk", system-ui, sans-serif;
   --gutter: clamp(16px, 3.2vw, 48px);
 }
 ```
+
+## Day, night and dark sections
+
+`<html data-theme="day|night">` swaps the tokens. An inline script in each page head picks night between 18:00 and 06:00 Nepal time unless the visitor has used the toggle. Sections with the `.dark` class re-map the same tokens, so components only use `--paper`, `--ink`, `--muted`, `--line` and `--accent`.
 
 ## Typography
 
@@ -47,8 +51,11 @@ Reusable classes include:
 - `.u-link` — animated underline links
 - `.section-head` — section title and side description
 - `.project-grid` — filterable project cards
-- `.rows` and `.row` — timeline entries
-- `.testimonial-card` — testimonial presentation
+- `.bench` and `.demo` — skills workbench
+- `.path` and `.step` — journey entries and counter
+- `.viewer` — project dialog
+- `.service-card` and `.tray` — service brief
+- `.deck` and `.testimonial-card` — testimonial cards
 - `.contact-form` — FormSubmit fields
 
 ## Motion

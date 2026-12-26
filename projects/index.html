@@ -3,22 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Krishna Bhattarai Projects | Sovereign Krishna Portfolio</title>
-  <meta name="description" content="Browse app, product and book concept work featured in the portfolio of Krishna Bhattarai, known as Sovereign Krishna.">
+  <title>Krishna Bhattarai Projects | App and Product Design Work</title>
+  <meta name="description" content="Browse app and product concept work featured in the portfolio of Krishna Bhattarai, known as Sovereign Krishna.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://krishnabhattarai.name.np/projects/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Sovereign Krishna">
+  <meta property="og:site_name" content="Krishna Bhattarai">
   <meta property="og:title" content="Krishna Bhattarai Projects | Sovereign Krishna">
-  <meta property="og:description" content="App, product and book concept work featured in the official portfolio.">
+  <meta property="og:description" content="App and product concept work featured in the official portfolio.">
   <meta property="og:url" content="https://krishnabhattarai.name.np/projects/">
   <meta property="og:image" content="https://krishnabhattarai.name.np/assets/krishna-bhattarai-seo-portrait.jpg">
   <meta property="og:image:alt" content="Professional portrait of Krishna Bhattarai">
   <meta property="og:image:width" content="1000">
   <meta property="og:image:height" content="1000">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" sizes="768x768" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../styles.css?v=19">
+  <meta name="theme-color" content="#f2f0eb">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=24">
+  <script>
+    (function (root) {
+      var theme;
+      try { theme = localStorage.getItem('sovereign-krishna-theme'); } catch (error) {}
+      if (theme !== 'day' && theme !== 'night') {
+        // Nepal is UTC+5:45. Night runs from 18:00 to 06:00 in Jhapa.
+        var hour = new Date(Date.now() + 345 * 60000).getUTCHours();
+        theme = hour >= 18 || hour < 6 ? 'night' : 'day';
+      }
+      root.dataset.theme = theme;
+    })(document.documentElement);
+  </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://krishnabhattarai.name.np/projects/#page","url":"https://krishnabhattarai.name.np/projects/","name":"Krishna Bhattarai Projects","inLanguage":"en","isPartOf":{"@id":"https://krishnabhattarai.name.np/#website"},"about":{"@id":"https://krishnabhattarai.name.np/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://krishnabhattarai.name.np/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://krishnabhattarai.name.np/projects/"}]}]}
   </script>
@@ -26,34 +42,36 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav knowledge-nav">
-    <a href="/" class="nav__brand">Sovereign Krishna</a>
+    <a href="/" class="nav__brand">Krishna Bhattarai</a>
     <nav class="nav__links" aria-label="Primary">
       <a href="/about/" class="u-link">Biography</a>
       <a href="/projects/" class="u-link" aria-current="page">Projects</a>
       <a href="/songoli/" class="u-link">SONGOLI</a>
     </nav>
+    <button class="sky" type="button" data-theme-toggle aria-label="Switch between day and night"><span class="sky__disc" aria-hidden="true"></span></button>
     <a href="/#contact" class="nav__cta pill">Let's talk</a>
   </header>
   <main class="knowledge-main" id="main">
     <header class="knowledge-hero">
       <p class="label">Selected work</p>
       <h1>Digital concepts and creative experiments.</h1>
-      <p>A clear, factual project index. Several entries are concept placeholders and are not presented as completed commercial launches.</p>
+      <p>A clear, factual project index. Apps are concepts, product screens are design references, and none are presented as completed commercial launches.</p>
     </header>
     <section class="knowledge-content">
-      <div class="project-list">
-        <article><h2>Application concepts</h2><p>Three visual application concepts explore interfaces, branding and ideas for useful digital experiences. Detailed product names, technologies and live links will be published when final project information is available.</p></article>
-        <article><h2>Product concepts</h2><p>Three product concept visuals document directions for digital products and brand presentation. These entries remain clearly identified as concepts.</p></article>
-        <article><h2>Books and reading</h2><p>The reading selection includes a featured cover for <em>The 48 Laws of Power</em> by Robert Greene, alongside two book concept visuals shown in the portfolio.</p></article>
-      </div>
+      <article class="knowledge-row"><h2>Application concepts</h2><p>A wallet app, a travel app and a money dashboard explore interfaces, branding and ideas for useful digital experiences. Technologies and live links will be published when final project information is available.</p>
+        <div class="knowledge-figures"><img src="../assets/app-wallet.webp" alt="Wallet app concept" loading="lazy"><img src="../assets/app-travel.webp" alt="Travel app concept" loading="lazy"><img src="../assets/app-money.webp" alt="Money dashboard concept" loading="lazy"></div></article>
+      <article class="knowledge-row"><h2>Product references</h2><p>A commerce dashboard, a website template and an analytics dashboard document directions for digital products and brand presentation. These entries remain clearly identified as references.</p>
+        <div class="knowledge-figures"><img src="../assets/product-commerce.webp" alt="Commerce dashboard reference" loading="lazy"><img src="../assets/product-template.webp" alt="Website template reference" loading="lazy"><img src="../assets/product-analytics.webp" alt="Analytics dashboard reference" loading="lazy"></div></article>
       <div class="knowledge-links" aria-label="Related pages">
-        <a href="/about/">About Krishna</a>
-        <a href="/songoli/">SONGOLI</a>
-        <a href="/#work">View visual project gallery</a>
-        <a href="/#contact">Start a project</a>
+        <a class="pill pill--accent" href="/#contact">Start a project</a>
+        <a class="pill pill--outline" href="/#work">Open the interactive gallery</a>
+        <a class="pill pill--outline" href="/about/">About Krishna</a>
+        <a class="pill pill--outline" href="/songoli/">SONGOLI</a>
       </div>
     </section>
   </main>
-  <footer class="knowledge-footer"><p>© 2026 Sovereign Krishna</p><a href="/">Return to the official homepage</a></footer>
+  <footer class="knowledge-footer dark"><p>© 2026 Krishna Bhattarai (Sovereign Krishna)</p><a href="/">Krishna Bhattarai, official homepage</a></footer>
+  <script src="../intro.js?v=11"></script>
+  <script src="../theme.js?v=3"></script>
 </body>
 </html>
