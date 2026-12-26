@@ -132,12 +132,12 @@
   .hero__top p:first-child br, .hero__top p:first-child .muted, .hero__time br { display: none; }
   .hero__time .muted { margin-left: .4em; }
   .hero__name { position: relative; top: auto; left: auto; margin: 10px 0 0 -.045em; font-size: clamp(56px, 22.4vw, 150px); }
-  .hero__portrait-figure { position: relative; right: auto; bottom: auto; width: clamp(200px, (100svh - var(--nav-h) - 38.5vw - 92px) * .8276, min(100%, 460px)); margin: -14px auto 0; }
-  .hero__bottom { display: flex; flex-direction: column; margin-top: -8px; }
+  .hero__portrait-figure { position: relative; right: auto; bottom: auto; width: clamp(200px, (100svh - var(--nav-h) - 38.5vw - 108px) * .8276, min(100%, 460px)); margin: -14px auto 0; }
+  .hero__bottom { display: flex; flex-direction: column; margin-top: 8px; }
   .hero__actions { order: -1; flex-wrap: nowrap; gap: 10px; margin-top: 0; }
   .hero .cta:not(.cta--main) { background: var(--paper); }
-  .hero__intro { margin-top: 18px; font-size: 17px; }
-  .hero__socials { position: static; order: 5; display: flex; justify-content: space-between; margin: 10px -8px 0; }
+  .hero__intro { margin-top: 20px; font-size: 17px; }
+  .hero__socials { position: static; order: 5; display: flex; justify-content: space-between; margin: 12px -12px 0; }
 }
 @media (max-width: 700px) {
   .sun-label { font-size: 13px; }
