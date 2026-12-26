@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# Loading-screen photo: not the picture to show in search results
+User-agent: Googlebot-Image
+Disallow: /assets/loader
+Allow: /
+
 Sitemap: https://krishnabhattarai.name.np/sitemap.xml
